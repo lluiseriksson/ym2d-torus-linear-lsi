@@ -1,0 +1,81 @@
+{
+  "analytic_load_bearing_interval_checks": 43,
+  "artifact_sha256": {
+    "lean/AuditAxioms.lean": "d0aca3c4f9c7ceb635bf38e6cb10c7d37c235d8507824243ff37f7a941c74fea",
+    "lean/YM2DTorusLinearLSI.lean": "2901b52e530ce0d6a8e3cec1f89f49a21b0d9225a77d5f98e8e2c05e3be4674c",
+    "lean/audit_axioms_output.txt": "1b059f1d8d0a41b952cc70b4e92ff24f4438578007091033ac22edbc0bc3ec82",
+    "scripts/verify_zero_float.py": "aef4f7804e98fcb6b2a02f9ddc3ec44c04291afe1effafbfa009c72cbd11aafc"
+  },
+  "certificates": {
+    "C01_exact_torus_rg_and_telescoping": {
+      "checks": 535,
+      "status": "PASS"
+    },
+    "C02_u1_minorization_and_exponent": {
+      "checks": 10,
+      "status": "PASS",
+      "u1_A0_hi": "5.0349987",
+      "u1_analytic_p0_b100_lo": "0.99750623",
+      "u1_analytic_p0_b10_lo": "0.94285697",
+      "u1_analytic_p0_b20_lo": "0.98732347",
+      "u1_ideal_exp_hi": "34.318945",
+      "u1_lead_exp_hi": "34.853326",
+      "u1_wrap_gap_lo": "2.9348022"
+    },
+    "C03_su2_and_so3_minorization_and_exponents": {
+      "checks": 21,
+      "concavity_endpoint_lo": "0.049124997",
+      "outer_gap_lo": "0.4674011",
+      "so3_analytic_p0_b10_lo": "0.93215443",
+      "so3_analytic_p0_b50_lo": "0.99104489",
+      "so3_ideal_exp_hi": "76.63789",
+      "so3_lead_exp_hi": "77.706653",
+      "status": "PASS",
+      "su2_analytic_p0_b20_lo": "0.97683502",
+      "su2_analytic_p0_b50_lo": "0.99066881",
+      "su2_ideal_exp_hi": "68.63789",
+      "su2_lead_exp_hi": "69.706653",
+      "su2_so3_A0_hi": "10.069997",
+      "taylor_coeff_lo": "0.076479441"
+    },
+    "C04_wilson_u1_torus_freezing": {
+      "checks": 12,
+      "status": "PASS",
+      "u1_parity_bound_hi": "0.4255603",
+      "u1_punctured_ratio_allbeta_hi": "1.0041708",
+      "u1_punctured_ratios": {
+        "10": "1.00000000058",
+        "20": "1.00000000039",
+        "50": "1.00000000016"
+      }
+    },
+    "C05_wilson_so3_torus_freezing": {
+      "checks": 12,
+      "so3_punctured_ratio_allbeta_hi": "1.0287451",
+      "so3_punctured_ratios": {
+        "10": "1.00000000037",
+        "20": "1.00000000022",
+        "50": "1.00000000008"
+      },
+      "so3_sw_parity_bound_hi": "0.16944702",
+      "status": "PASS"
+    },
+    "C06_ast_and_lean_axiom_audit": {
+      "ast_audit": [
+        0,
+        0,
+        0
+      ],
+      "checks": 32,
+      "lean_audited_theorems": 31,
+      "status": "PASS"
+    }
+  },
+  "diagnostic_interval_checks": 12,
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mpmath_version": "1.3.0",
+  "overall": "PASS_INTERVAL_AND_EXACT_Q",
+  "report_payload_sha256": "dc818fb626efef8da0b2fe889e68823836542da3c6cd640df745b2376661c882",
+  "total_checks": 622,
+  "total_interval_checks": 55
+}

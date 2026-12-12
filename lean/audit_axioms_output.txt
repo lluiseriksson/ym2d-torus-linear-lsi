@@ -1,0 +1,31 @@
+'YM2DTorusLinearLSI.pow2_frobenius_lo' depends on axioms: [propext]
+'YM2DTorusLinearLSI.pow2_frobenius_hi' depends on axioms: [propext, Quot.sound]
+'YM2DTorusLinearLSI.pow2_torus_embedded' depends on axioms: [propext, Quot.sound]
+'YM2DTorusLinearLSI.pow2_refinement_step_lo' depends on axioms: [propext]
+'YM2DTorusLinearLSI.pow2_refinement_step_hi' depends on axioms: [propext, Quot.sound]
+'YM2DTorusLinearLSI.pow2_level0_max_area' does not depend on any axioms
+'YM2DTorusLinearLSI.torus_coarse_degree_bound' depends on axioms: [propext, Quot.sound]
+'YM2DTorusLinearLSI.anchor_top_embedded' depends on axioms: [propext, Quot.sound]
+'YM2DTorusLinearLSI.balanced_split_pair_lo' depends on axioms: [propext]
+'YM2DTorusLinearLSI.balanced_split_pair_hi' depends on axioms: [propext, Quot.sound]
+'YM2DTorusLinearLSI.anchor_top_bounds' depends on axioms: [propext, Quot.sound]
+'YM2DTorusLinearLSI.geom4_closed_form' depends on axioms: [propext, Quot.sound]
+'YM2DTorusLinearLSI.anchor_telescoping_exact' depends on axioms: [propext, Quot.sound]
+'YM2DTorusLinearLSI.anchor_telescoping_lt_16_thirds' depends on axioms: [propext, Quot.sound]
+'YM2DTorusLinearLSI.large_torus_telescoping_lt_16_thirds' depends on axioms: [propext, Quot.sound]
+'YM2DTorusLinearLSI.paley_zyg_binomial_cleared' depends on axioms: [propext, Quot.sound]
+'YM2DTorusLinearLSI.paley_zyg_ratio_ge_p0' depends on axioms: [propext, Quot.sound]
+'YM2DTorusLinearLSI.complete_square_minorization_nat' depends on axioms: [propext, Quot.sound]
+'YM2DTorusLinearLSI.u1_torus_exponent_35' depends on axioms: [propext, Quot.sound]
+'YM2DTorusLinearLSI.su2_torus_exponent_70' depends on axioms: [propext, Quot.sound]
+'YM2DTorusLinearLSI.so3_torus_exponent_78' depends on axioms: [propext, Quot.sound]
+'YM2DTorusLinearLSI.sharpening_ratios_over_c34' depends on axioms: [propext, Quot.sound]
+'YM2DTorusLinearLSI.two_sided_bracket_ratios' depends on axioms: [propext, Quot.sound]
+'YM2DTorusLinearLSI.torus_edge_plaquette_incidence' depends on axioms: [propext, Quot.sound]
+'YM2DTorusLinearLSI.cutoff_gradient_factor_72' does not depend on any axioms
+'YM2DTorusLinearLSI.two_term_sq_bound' depends on axioms: [propext, Quot.sound]
+'YM2DTorusLinearLSI.wilson_topological_barriers' does not depend on any axioms
+'YM2DTorusLinearLSI.torus_euler_zero' does not depend on any axioms
+'YM2DTorusLinearLSI.pinsker_young_torus_shadow' depends on axioms: [propext]
+'YM2DTorusLinearLSI.torus_L1_dominated' depends on axioms: [propext, Quot.sound]
+'YM2DTorusLinearLSI.variance_floor_half_cleared' does not depend on any axioms

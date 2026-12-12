@@ -1,0 +1,710 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[capitalize,nameinlink]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Ad}{Ad}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\PSU}{\mathrm{PSU}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\LSI}{\mathrm{LSI}}
+\newcommand{\dd}{\mathrm{d}}
+
+\title{\textbf{Universal Linear-Exponent Log-Sobolev Inequalities on Periodic Two-Dimensional Tori for Every Compact Lie Group and Exact $\mathbf{\Theta(\beta)}$ Wilson Topological-Freezing Laws}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove universal, volume-uniform, single-exponential linear-exponent logarithmic Sobolev inequalities (LSI) for two-dimensional Wilson lattice Yang--Mills theory on \emph{periodic tori} $\T_L^2 = (\Z/L\Z)^2$ ($L \ge 1$) across every compact connected matrix Lie group $G \subset \U(d)$ equipped with the bi-invariant Hilbert--Schmidt metric $g_{\HS}(X,Y) = -\Tr(XY)$. Prior torus bounds for general compact Lie groups were double-exponential in $|\beta|$, while linear-exponent bounds were restricted to open boxes $\Lambda_L$ or antiferromagnetic $\SO(2k+1)$. Combining a power-of-two Frobenius partition at scale $m_*(\beta) = 2^K = \Theta(\sqrt{\beta\log(2+\beta)})$ (for $L \ge 2m_*$) with a $2\times 2$ embedded-torus dyadic anchor (for $2 \le L < 2m_*$) and an exact telescoping identity $4\cdot 4^{-M} + \sum_{k=1}^M 4\cdot 4^{-(k-1)} = \frac{16}{3} - \frac{4}{3}4^{-M} < \frac{16}{3}$, we establish
+\[
+C_{\mathrm{LS}}\big(\mu_{\T_L^2, G, \beta}\big) \;\le\; \exp\!\left(\Big(8d + \frac{16}{3}\,A_0(G)\Big)|\beta| + C_G^{(1)}\log^2(2 + |\beta|) + C_G^{(0)}\right)
+\]
+for every $L \ge 1$ and every $\beta \ge 0$ (and every $\beta \in \R$ whenever $-I \in G$ or $G = \SU(N)$, with a modified constant $A_0^-(N)$ for odd $N$), also sharpening the universal open-box leading coefficient from $8d + \frac{19}{3}A_0(G)$ to $8d + \frac{16}{3}A_0(G)$. Second, we prove asymptotically sharp heat-kernel minorizations $w_\beta^G \ge (1 - O(1/\beta))\,p_{1/(2\beta)}^G$ at $t_0 = \frac{1}{2\beta}$ paired with an $\alpha$-quantile Paley--Zygmund binomial-mixture bound, yielding certified leading linear exponents $35|\beta|$ for $\U(1)$ ($\beta \in \R$), $70|\beta|$ for $\SU(2)$ ($\beta \in \R$), and $78\beta$ for ferromagnetic $\SO(3)$ ($\beta \ge 0$) on both $\T_L^2$ and $\Lambda_L$. Third, we derive an exact punctured-torus plaquette marginal identity via Schur orthogonality and use double-cover parity observables $(-1)^Q$ and $w_2$ to prove unconditional Wilson-action topological-freezing lower bounds $C_{\mathrm{LS}}(\mu_{\T_L^2, \U(1), \beta}) \ge C_{\mathrm{P}}(\mu_{\T_L^2, \U(1), \beta}) \ge c_{\U(1)}\beta^{-2} e^{2\beta}$ and $C_{\mathrm{LS}}(\mu_{\T_L^2, \SO(3), \beta}) \ge C_{\mathrm{P}}(\mu_{\T_L^2, \SO(3), \beta}) \ge c_{\SO(3)}\beta^{-3} e^{4\beta}$ at $L = \lceil 6\sqrt{\beta}\rceil$. Together, these determine the sharp growth laws $\log \sup_{L \ge 1} C_{\mathrm{LS}}(\mu_{\T_L^2, G, \beta}) = \Theta(\beta)$ for Wilson $\U(1)$ and $\SO(3)$ ($\beta \to +\infty$). Restricted to gauge-invariant observables at the same lattice size $L = L_\beta = \lceil 6\sqrt{\beta}\rceil$, a discrete Dirichlet-Laplacian estimate paired with explicit 1D Muckenhoupt and Barthe--Roberto bounds on $w_\beta^{\U(1)}$ yields $C_{\mathrm{P}}^{\mathrm{inv}}(\mu_{\Lambda_{L_\beta}, \U(1), \beta}) = O(1)$ and $C_{\mathrm{LS}}^{\mathrm{inv}}(\mu_{\Lambda_{L_\beta}, \U(1), \beta}) = O(\beta)$ on open boxes, whereas $C_{\mathrm{LS}}^{\mathrm{inv}}(\mu_{\T_{L_\beta}^2, \U(1), \beta}) \ge C_{\mathrm{P}}^{\mathrm{inv}}(\mu_{\T_{L_\beta}^2, \U(1), \beta}) \ge c_{\U(1)}\beta^{-2} e^{2\beta}$ on periodic tori, giving an unconditional exponential open-box-versus-periodic-torus gauge-invariant separation. Machine-verified discrete algebra (31 pure-\texttt{Init} Lean~4.36.0 theorems) and 50-digit outward-rounded \texttt{mpmath.iv} interval checks are detailed in \Cref{sec:verification}.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+Two-dimensional lattice Yang--Mills theory with Wilson plaquette action on a compact connected matrix Lie group $G \subset \U(d)$ provides an exactly solvable arena in which functional-analytic mixing rates, multiscale renormalization, and topological obstructions can be analyzed non-perturbatively~\cite{Driver1989,Levy2003}. Recently, Piazza and Shen~\cite{PiazzaShen2026} established volume-uniform logarithmic Sobolev inequalities (LSI) at all couplings $\beta \in \R$ for 2D $\SU(N)$ Wilson lattice Yang--Mills, obtaining single-exponential-in-$\beta^2\log(2+|\beta|)$ bounds on open boxes $\Lambda_L = \{0,\dots,L\}^2$ and double-exponential $\exp(\exp(c|\beta|))$ bounds on periodic tori $\T_L^2 = (\Z/L\Z)^2$. Subsequent archival studies extended open-box single-scale bounds to zero-Ricci groups~\cite{Eriksson2026a}, introduced multiscale dyadic renormalization-group (RG) disintegration to prove linear-exponent upper bounds $\exp((8d + \frac{19}{3}A_0(G))|\beta| + O_G(\log^2(2+|\beta|)))$ on open boxes $\Lambda_L$~\cite{Eriksson2026b}, proved heat-kernel topological-freezing lower bounds on $\T_L^2$ for $\SO(3)$ and $\U(1)$~\cite{Eriksson2026c}, and obtained constant-scale torus bounds for antiferromagnetic $\SO(2k+1)$ ($\beta \le 0$)~\cite{Eriksson2026d}. (We note that~\cite{PiazzaShen2026} is a recent arXiv preprint and~\cite{Eriksson2026a,Eriksson2026b,Eriksson2026c,Eriksson2026d} are unrefereed archival records cited solely for context and comparison; every theorem proved in the present paper is completely self-contained modulo classical published results.)
+
+Two central problems remained open:
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item \textbf{Universal linear-exponent torus upper bounds:} On periodic tori $\T_L^2$ at general couplings $\beta \ge 0$, naive block disintegration at mixing scale $m_*(\beta) = \Theta(\sqrt{\beta\log(2+\beta)})$ leaves small and critical-scale tori $1 \le L < 2m_*(\beta)$ containing $L^2 = \Theta(\beta\log(2+\beta))$ plaquettes, where direct Holley--Stroock perturbation yields $\exp(O(\beta^2\log(2+\beta)))$ rather than $\exp(O(\beta))$, and coarse Doeblin minorization yields $\exp(\exp(c\beta))$. Achieving $\exp(C_G(1+|\beta|))$ uniformly for all $L \ge 1$ on $\T_L^2$ across every compact connected Lie group $G$ was left as Open Problem~1 of~\cite{Eriksson2026b}.
+  \item \textbf{Sharp Wilson-action topological-freezing lower bounds on $\T_L^2$:} While~\cite{Eriksson2026c} proved exponential freezing lower bounds on $\T_L^2$ for the \emph{heat-kernel} action ($\SO(3)$ and $\U(1)$), matching unconditional Wilson-action lower bounds on $\T_L^2$—capable of determining the exact exponential growth order $\log \sup_{L\ge 1} C_{\mathrm{LS}}(\mu_{\T_L^2, G, \beta}) = \Theta(\beta)$ for non-simply-connected Wilson groups such as $\U(1)$ and $\SO(3)$—remained open.
+\end{enumerate}
+
+We resolve both problems simultaneously in the present paper, and additionally obtain sharp explicit leading linear coefficients for $\U(1)$, $\SU(2)$, and ferromagnetic $\SO(3)$ via asymptotically sharp $t_0 = \frac{1}{2\beta}$ heat-kernel minorizations paired with an $\alpha$-quantile Paley--Zygmund binomial-mixture estimate.
+
+\subsection{Geometric Setup and Single LSI Convention}\label{subsec:setup}
+
+Let $G \subset \U(d)$ be a compact connected matrix Lie group of real dimension $D := \dim_{\R} G \ge 1$ and Lie algebra $\mathfrak{g} \subset \mathfrak{u}(d)$. Equip $\mathfrak{g}$ with the bi-invariant Hilbert--Schmidt inner product
+\begin{equation}\label{eq:hs-metric}
+g_{\HS}(X, Y) \;:=\; -\Tr(XY) \qquad (X, Y \in \mathfrak{g}),
+\end{equation}
+Riemannian geodesic distance $\dist_G$, diameter $\diam(G) := \sup_{U,V \in G} \dist_G(U,V)$, normalized Haar probability measure $\dd U$, and Laplace--Beltrami heat kernel $p_t(U) = \sum_{\lambda \in \widehat{G}} (\dim V_\lambda) e^{-t \lambda_{\mathrm{Cas}}(\lambda)} \chi_\lambda(U)$ ($t > 0$) with respect to $\dd U$ (where $-\Delta_{g_{\HS}} \chi_\lambda = \lambda_{\mathrm{Cas}}(\lambda)\chi_\lambda$). Note that $(G, g_{\HS})$ has nonnegative Ricci curvature $\Ric_{g_{\HS}} \ge 0$ (compact bi-invariant Lie group), and satisfies a finite single-copy Haar LSI constant $C_{\mathrm{LS}}(G, \dd U) = \rho_{\LSI}(G)^{-1} < \infty$ (since every compact connected Riemannian manifold satisfies LSI~\cite{BakryEmery1985,Rothaus1981}).
+
+For any finite product manifold $(G^{|E|}, \bigoplus_{e \in E} g_{\HS})$ and smooth probability measure $\mu$, we say $\mu$ satisfies $\LSI(C)$ ($C > 0$) if for every smooth $f > 0$,
+\begin{equation}\label{eq:lsi-def}
+\Ent_\mu(f) \;:=\; \int f \log f\,\dd\mu - \Big(\int f\,\dd\mu\Big)\log\Big(\int f\,\dd\mu\Big) \;\le\; 2\,C\,\E_\mu\!\big[\|\nabla \sqrt{f}\|_{g_{\HS}}^2\big],
+\end{equation}
+and denote the optimal constant by $C_{\mathrm{LS}}(\mu)$ and the optimal Poincar\'e constant by $C_{\mathrm{P}}(\mu) \le C_{\mathrm{LS}}(\mu)$ (recall $\Var_\mu(F) \le C_{\mathrm{P}}(\mu)\,\E_\mu[\|\nabla F\|_{g_{\HS}}^2]$ for all smooth $F$). Under the unified Holley--Stroock perturbation bound~\cite{HolleyStroock1987}, if $\dd\tilde{\mu} = Z^{-1} e^{-V}\,\dd\mu$ with $\osc(V) := \sup V - \inf V$, then
+\begin{equation}\label{eq:holley-stroock}
+C_{\mathrm{LS}}(\tilde{\mu}) \;\le\; C_{\mathrm{LS}}(\mu)\,e^{\osc(V)}.
+\end{equation}
+
+For $\beta \in \R$, the normalized Wilson single-plaquette density on $G \subset \U(d)$ is the smooth strictly positive class function
+\begin{equation}\label{eq:wilson-density}
+w_\beta(U) \;:=\; \frac{e^{\beta\Re\Tr(U)}}{Z_G(\beta)}, \qquad Z_G(\beta) \;:=\; \int_G e^{\beta\Re\Tr(U)}\,\dd U,
+\end{equation}
+which obeys $w_\beta(U^{-1}) = w_\beta(U)$ and $\osc(\log w_\beta) \le 2d|\beta|$ (since $|\Re\Tr(U)| \le d$ for $U \in \U(d)$). Let $\Omega_L \in \{\Lambda_L, \T_L^2\}$ denote the open box $\Lambda_L = \{0,1,\dots,L\}^2$ or the periodic torus $\T_L^2 = (\Z/L\Z)^2$ ($L \ge 1$), with oriented edge set $E(\Omega_L)$ ($|E(\T_L^2)| = 2L^2$) and unit plaquette set $P(\Omega_L)$ ($|P(\Omega_L)| = L^2$). The 2D Wilson lattice Yang--Mills measure on $G^{|E(\Omega_L)|}$ is
+\begin{equation}\label{eq:ym-measure}
+\mu_{\Omega_L, G, \beta}(\dd U) \;:=\; \frac{1}{Z_{\Omega_L, G}(\beta)} \prod_{q \in P(\Omega_L)} w_\beta\big(W_q(U)\big) \prod_{e \in E(\Omega_L)} \dd U_e,
+\end{equation}
+where $W_q(U) \in G$ is the counterclockwise boundary holonomy of plaquette $q$.
+
+\subsection{Statements of the Main Theorems}\label{subsec:statements}
+
+\begin{theorem}[Universal All-Group Linear-Exponent LSI on Periodic Tori $\T_L^2$ and Open Boxes $\Lambda_L$]\label{thm:torus-linear}
+Let $G \subset \U(d)$ be any compact connected matrix Lie group equipped with $g_{\HS}$. Assume there exist constants $c_0 > 0$, $p_0 \in (0, 1]$, and $\beta_1 \ge 1$ such that for all $\beta \ge \beta_1$, the single-plaquette Wilson density obeys the heat-kernel minorization
+\begin{equation}\label{eq:hk-minor}
+w_\beta(U) \;\ge\; p_0\,p_{c_0/\beta}(U) \qquad (\forall U \in G)
+\end{equation}
+(which always holds for every compact connected $G \subset \U(d)$ at $\beta \ge 1$ with explicit $(c_0, p_0)$ by \Cref{lem:general-minor}). Fix any $\alpha \in (0, 1)$ and set
+\begin{equation}\label{eq:a0-def}
+A_0(G; \alpha, p_0, c_0) \;:=\; \frac{\diam(G)^2}{4\,\alpha\,p_0\,c_0}.
+\end{equation}
+Then there exist constants $C_G^{(1)}, C_G^{(0)} > 0$ depending only on $(G, \alpha, p_0, c_0, \beta_1)$ (independent of $L$ and $\beta$) such that for \emph{every} lattice size $L \ge 1$, \emph{every} $\beta \ge 0$, and both geometries $\Omega_L \in \{\T_L^2, \Lambda_L\}$,
+\begin{equation}\label{eq:torus-linear-bound}
+C_{\mathrm{LS}}\big(\mu_{\Omega_L, G, \beta}\big) \;\le\; \exp\!\left(\Big(8d + \frac{16}{3}\,A_0(G; \alpha, p_0, c_0)\Big)\beta + C_G^{(1)}\log^2(2 + \beta) + C_G^{(0)}\right).
+\end{equation}
+Moreover, an analogous single-exponential linear-exponent bound (with $|\beta|$ in place of $\beta$) holds for \emph{all} $\beta \in \R$ whenever $-I \in G$ (with the identical leading coefficient) or $G = \SU(N)$ ($N \ge 3$ odd, with a modified constant $A_0^-(N)$ explicitly defined in \Cref{rem:antiferro}).
+\end{theorem}
+
+\begin{theorem}[Asymptotically Sharp Heat-Kernel Minorizations and Explicit Leading Exponents for $\U(1)$, $\SU(2)$, and $\SO(3)$]\label{thm:explicit-exponents}
+At diffusion time $t_0 = \frac{1}{2\beta}$, the Wilson single-plaquette densities on $\U(1)$, $\SU(2)$, and $\SO(3)$ satisfy the explicit, all-$U$ heat-kernel minorizations
+\begin{align}
+w_\beta^{\U(1)}(U) &\;\ge\; \Big[\Big(1 + \frac{1}{4\beta} + \frac{2}{3}\sqrt{2\pi\beta}\,e^{-\beta/2}\Big)\big(1 + 3 e^{-2.93\beta}\big)\Big]^{-1} p_{\frac{1}{2\beta}}^{\U(1)}(U) && (\forall \beta \ge 1), \label{eq:sharp-p0-u1}\\
+w_\beta^{\SU(2)}(U) &\;\ge\; e^{-\frac{15}{32\beta}}\,p_{\frac{1}{2\beta}}^{\SU(2)}(U) && (\forall \beta \ge 20), \label{eq:sharp-p0-su2}\\
+w_\beta^{\SO(3)}(U) &\;\ge\; \Big[\Big(1 + \frac{3}{8\beta} + \frac{32}{3}\sqrt{\pi}\,\beta^{3/2} e^{-\beta}\Big) e^{\frac{39}{512\beta}}\big(1 + 16\pi^3\beta e^{-5.86\beta}\big)\Big]^{-1} p_{\frac{1}{2\beta}}^{\SO(3)}(U) && (\forall \beta \ge 10), \label{eq:sharp-p0-so3}
+\end{align}
+each of the form $w_\beta^G(U) \ge (1 - O(1/\beta))\,p_{1/(2\beta)}^G(U)$. In particular, \texttt{C02}--\texttt{C03} verify analytically that $p_0^{\U(1)}(\beta) > 0.942 > \frac{4}{5}$ for all $\beta \ge 10$ ($> \frac{99}{100}$ for $\beta \ge 100$), $p_0^{\SU(2)}(\beta) > 0.976$ for all $\beta \ge 20$ ($> \frac{99}{100}$ for $\beta \ge 50$), and $p_0^{\SO(3)}(\beta) > 0.932 > \frac{2}{3}$ for all $\beta \ge 10$ ($> \frac{99}{100}$ for $\beta \ge 50$). Choosing $\alpha = \frac{99}{100}$ and $p_0 = \frac{99}{100}$ in \Cref{thm:torus-linear} yields the explicit leading linear exponents (uniformly for all $L \ge 1$ on \emph{both} $\T_L^2$ and $\Lambda_L$):
+\begin{align}
+C_{\mathrm{LS}}\big(\mu_{\Omega_L, \U(1), \beta}\big) &\;\le\; \exp\!\big(35\,|\beta| + C_{\U(1)}^{(1)}\log^2(2 + |\beta|) + C_{\U(1)}^{(0)}\big) && (\forall \beta \in \R), \label{eq:u1-35}\\
+C_{\mathrm{LS}}\big(\mu_{\Omega_L, \SU(2), \beta}\big) &\;\le\; \exp\!\big(70\,|\beta| + C_{\SU(2)}^{(1)}\log^2(2 + |\beta|) + C_{\SU(2)}^{(0)}\big) && (\forall \beta \in \R), \label{eq:su2-70}\\
+C_{\mathrm{LS}}\big(\mu_{\Omega_L, \SO(3), \beta}\big) &\;\le\; \exp\!\big(78\,\beta + C_{\SO(3)}^{(1)}\log^2(2 + \beta) + C_{\SO(3)}^{(0)}\big) && (\forall \beta \ge 0). \label{eq:so3-78}
+\end{align}
+More sharply, for every $\varepsilon > 0$ there exists $\beta_1(\varepsilon) \ge 1$ such that~\eqref{eq:u1-35}--\eqref{eq:so3-78} hold for all $|\beta| \ge \beta_1(\varepsilon)$ (resp.\ $\beta \ge \beta_1(\varepsilon)$) with leading coefficients at most $8 + \frac{8\pi^2}{3} + \varepsilon < 34.32 + \varepsilon$ for $\U(1)$, $16 + \frac{16\pi^2}{3} + \varepsilon < 68.64 + \varepsilon$ for $\SU(2)$, and $24 + \frac{16\pi^2}{3} + \varepsilon < 76.64 + \varepsilon$ for ferromagnetic $\SO(3)$.
+\end{theorem}
+
+\begin{theorem}[Exact Punctured-Torus Plaquette Marginal and Unconditional Wilson Topological-Freezing Lower Bounds]\label{thm:freezing-lower}
+For any compact connected Lie group $G$, any $L \ge 2$, and any $\beta \in \R$, the exact marginal density of a single plaquette holonomy $W_q \in G$ under $\mu_{\T_L^2, G, \beta}$ with respect to Haar measure $\dd U$ is
+\begin{equation}\label{eq:punctured-marginal}
+\rho_q(U) \;=\; \frac{w_\beta(U)}{Z_{\T_L^2, G}(\beta)} \sum_{\lambda \in \widehat{G}} \frac{\chi_\lambda(U)}{\dim V_\lambda}\,\hat{w}_\beta(\lambda)^{L^2 - 1}, \qquad Z_{\T_L^2, G}(\beta) \;=\; \sum_{\lambda \in \widehat{G}} \hat{w}_\beta(\lambda)^{L^2},
+\end{equation}
+where $\hat{w}_\beta(\lambda) := (\dim V_\lambda)^{-1} \int_G \chi_\lambda(U)\,w_\beta(U)\,\dd U$. Evaluating~\eqref{eq:punctured-marginal} and the double-cover parity observables $(-1)^Q$ (for $\U(1)$) and $w_2$ (for $\SO(3)$) at the critical torus scale $L_\beta := \lceil 6\sqrt{\beta} \rceil$ yields unconditional non-asymptotic Wilson-action topological-freezing lower bounds: there exist positive constants $c_{\U(1)}, c_{\SO(3)} > 0$ and $\beta_* \ge 10$ such that for all $\beta \ge \beta_*$,
+\begin{align}
+C_{\mathrm{LS}}\big(\mu_{\T_{L_\beta}^2, \U(1), \beta}\big) &\;\ge\; C_{\mathrm{P}}\big(\mu_{\T_{L_\beta}^2, \U(1), \beta}\big) \;\ge\; c_{\U(1)}\,\beta^{-2}\,e^{2\beta}, \label{eq:u1-freeze}\\
+C_{\mathrm{LS}}\big(\mu_{\T_{L_\beta}^2, \SO(3), \beta}\big) &\;\ge\; C_{\mathrm{P}}\big(\mu_{\T_{L_\beta}^2, \SO(3), \beta}\big) \;\ge\; c_{\SO(3)}\,\beta^{-3}\,e^{4\beta}. \label{eq:so3-freeze}
+\end{align}
+\end{theorem}
+
+\begin{corollary}[Exact $\Theta(\beta)$ Torus Scaling Laws and Open-vs.-Periodic Dichotomy for Wilson $\U(1)$ and $\SO(3)$]\label{cor:theta-laws}
+Combining \Cref{thm:explicit-exponents,thm:freezing-lower} establishes the exact sharp exponential growth order on periodic two-dimensional tori as $\beta \to +\infty$:
+\begin{align}
+2\beta - O(\log \beta) &\;\le\; \log \sup_{L \ge 1} C_{\mathrm{LS}}\big(\mu_{\T_L^2, \U(1), \beta}\big) \;\le\; 35\beta + O(\log^2 \beta), \label{eq:u1-bracket}\\
+4\beta - O(\log \beta) &\;\le\; \log \sup_{L \ge 1} C_{\mathrm{LS}}\big(\mu_{\T_L^2, \SO(3), \beta}\big) \;\le\; 78\beta + O(\log^2 \beta), \label{eq:so3-bracket}
+\end{align}
+so $\log \sup_{L \ge 1} C_{\mathrm{LS}}(\mu_{\T_L^2, G, \beta}) = \Theta(\beta)$ for both $G = \U(1)$ and $G = \SO(3)$ (with two-sided exponent ratios $< 18$ and $< 20$, respectively). Moreover, while gauge invariance forces $C_{\mathrm{LS}}(\mu_{\Lambda_L, \U(1), \beta}) \ge 1$ on the full edge space $G^{|E(\Lambda_L)|}$ (since every single-edge marginal is Haar), restricting to smooth gauge-invariant observables $f(U) = F((W_q(U))_{q \in P(\Lambda_L)})$ gives unconditional open-box upper bounds
+\begin{equation}\label{eq:open-inv-bounds}
+C_{\mathrm{P}}^{\mathrm{inv}}\big(\mu_{\Lambda_L, \U(1), \beta}\big) \;\le\; \frac{\pi^4\,(L + 1)^2}{16\,\beta}, \qquad C_{\mathrm{LS}}^{\mathrm{inv}}\big(\mu_{\Lambda_L, \U(1), \beta}\big) \;\le\; \frac{C_1\,(L + 1)^2}{8}
+\end{equation}
+for all $L \ge 1$ and $\beta \ge 1$ (with a universal constant $C_1 > 0$; here $C_{\mathrm{LS}}(w_\beta^{\U(1)}) = \Theta(1)$ rather than $O(1/\beta)$ because of the unstable antipodal extremum at $\theta = \pi$, whereas $C_{\mathrm{P}}(w_\beta^{\U(1)}) = \Theta(1/\beta)$). At the critical lattice size $L = L_\beta = \lceil 6\sqrt{\beta}\rceil$, open boxes satisfy $C_{\mathrm{P}}^{\mathrm{inv}}(\mu_{\Lambda_{L_\beta}, \U(1), \beta}) = O(1)$ and $C_{\mathrm{LS}}^{\mathrm{inv}}(\mu_{\Lambda_{L_\beta}, \U(1), \beta}) = O(\beta)$, whereas the gauge-invariant test function~\eqref{eq:test-fn} on $\T_{L_\beta}^2$ yields $C_{\mathrm{LS}}^{\mathrm{inv}}(\mu_{\T_{L_\beta}^2, \U(1), \beta}) \ge C_{\mathrm{P}}^{\mathrm{inv}}(\mu_{\T_{L_\beta}^2, \U(1), \beta}) \ge c_{\U(1)}\beta^{-2} e^{2\beta}$, giving an unconditional exponential open-box-versus-periodic-torus gauge-invariant separation at the same lattice volume for both Poincar\'e and log-Sobolev constants.
+\end{corollary}
+
+\section{Power-of-Two Frobenius Partitions, the \texorpdfstring{$2\times 2$}{2x2} Torus Anchor, and Exact Telescoping}\label{sec:torus-rg}
+
+We construct the two nested rectangular partitions on $\T_L^2$ (and $\Lambda_L$) that eliminate both the $\exp(\exp(c|\beta|))$ torus barrier and the $\exp(O(\beta^2))$ small-torus bottleneck.
+
+\begin{lemma}[Power-of-Two Frobenius Partition and Dyadic Refinement Invariance]\label{lem:pow2-frob}
+Fix integers $K \ge 0$ and $L \ge 2^K$, and set $P := 2^K$ and $R := \lfloor L / P \rfloor \ge 1$. Partitioning $\{0,\dots,L-1\}$ (on $\Lambda_L$) or $\Z/L\Z$ (on $\T_L^2$) into $R$ consecutive intervals of lengths in $\{\lfloor L/R \rfloor, \lceil L/R \rceil\}$ produces a rectangular partition $\mathcal{B}_K$ such that:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+  \item Every block $B \in \mathcal{B}_K$ has side lengths $s_1, s_2 \in [2^K, 2^{K+1} - 1]$ (\texttt{pow2\_\allowbreak frobenius\_lo}, \texttt{pow2\_\allowbreak frobenius\_hi}), area $n_B = s_1 s_2 \ge 4^K$, and perimeter $|\partial B| \le 8\cdot 2^K - 4$ (\texttt{torus\_\allowbreak coarse\_\allowbreak degree\_bound}).
+  \item For $\Omega_L = \T_L^2$ and $L \ge 2^{K+1}$, we have $R \ge 2$ and $2^{K+1} - 1 < L$ (\texttt{pow2\_torus\_embedded}), so every block $B \in \mathcal{B}_K$ is a simply connected embedded rectangle in $\T_L^2$ whose boundary $\partial B$ is a simple closed cycle of distinct edges.
+  \item Refining $\mathcal{B}_K \succ \mathcal{B}_{K-1} \succ \dots \succ \mathcal{B}_0$ by splitting every interval of length $s$ at level $k + 1$ into $\lfloor s/2 \rfloor$ and $\lceil s/2 \rceil$ preserves the closed interval invariant $[2^{k+1}, 2^{k+2}] \to [2^k, 2^{k+1}]$ (\texttt{pow2\_refinement\_step\_lo}, \texttt{pow2\_refinement\_step\_hi}). Hence every block of $\mathcal{B}_k$ ($0 \le k \le K$) has side lengths in $[2^k, 2^{k+1}]$ and area $n_B \ge 4^k$; in particular, every block of $\mathcal{B}_0$ has side lengths in $\{1, 2\}$ and area at most $4$ (\texttt{pow2\_level0\_max\_area}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $R = \lfloor L/P \rfloor \ge 1$, $RP \le L < (R+1)P$, giving $\lfloor L/R \rfloor \ge P = 2^K$. For the upper bound, $L \le RP + P - 1$ implies $L + R - 1 \le RP + P + R - 2 = 2RP - 1 - (R-1)(P-1) < 2PR$, so $\lceil L/R \rceil = \lfloor (L + R - 1)/R \rfloor \le 2P - 1 = 2^{K+1} - 1$. If $L \ge 2P$ on $\T_L^2$, then $R \ge 2$ and every block side is $\le 2P - 1 < L$, so opposite sides of a block never wrap around to identify edges on $\T_L^2$. Finally, if $2^{k+1} \le s \le 2^{k+2}$, then $\lfloor s/2 \rfloor \ge 2^k$ and $\lceil s/2 \rceil = \lfloor (s+1)/2 \rfloor \le 2^{k+1}$ (since $s + 1 \le 2\cdot 2^{k+1} + 1$). Starting from $[2^K, 2^{K+1} - 1] \subset [2^K, 2^{K+1}]$, induction down to $k = 0$ yields $[1, 2]$.
+\end{proof}
+
+\begin{lemma}[$2\times 2$ Embedded-Torus Dyadic Anchor and Exact Telescoping]\label{lem:anchor}
+Fix any integer $L \ge 2$ on $\T_L^2$, and set $M := \lfloor \log_2 L \rfloor - 1 \ge 0$, so that $2^{M+1} \le L < 2^{M+2}$. Define the $2\times 2$ top torus partition $\mathcal{B}_M^{\mathrm{anc}}$ by splitting $\Z/L\Z$ along each axis into two intervals of lengths $\lfloor L/2 \rfloor$ and $\lceil L/2 \rceil$, and refine top-down $\mathcal{B}_M^{\mathrm{anc}} \succ \mathcal{B}_{M-1}^{\mathrm{anc}} \succ \dots \succ \mathcal{B}_0^{\mathrm{anc}}$ by splitting each interval $s \mapsto (\lfloor s/2 \rfloor, \lceil s/2 \rceil)$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+  \item Every block of $\mathcal{B}_M^{\mathrm{anc}}$ has side lengths in $\{\lfloor L/2 \rfloor, \lceil L/2 \rceil\} \subset [2^M, 2^{M+1}]$ with $1 \le \lfloor L/2 \rfloor \le \lceil L/2 \rceil < L$ (\texttt{anchor\_top\_embedded}, \texttt{anchor\_top\_bounds}), hence is a simply connected embedded rectangle in $\T_L^2$ of area $\ge 4^M$.
+  \item At every level $k \in \{0, 1, \dots, M\}$, every block of $\mathcal{B}_k^{\mathrm{anc}}$ has side lengths in $[2^k, 2^{k+1}]$ and area $\ge 4^k$; at level $k = 0$, every block has side lengths in $\{1, 2\}$ and area at most $4$.
+  \item The sum of inverse-area weights across the top $2\times 2$ anchor ($4$ blocks of area $\ge 4^M$) and all $M$ dyadic refinement levels ($4$ sub-blocks of area $\ge 4^{k-1}$ at step $k = M, \dots, 1$) obeys the exact identity
+  \begin{equation}\label{eq:anchor-telescoping}
+  \frac{4}{4^M} + \sum_{k=1}^{M} \frac{4}{4^{k-1}} \;=\; \frac{16}{3} - \frac{4}{3\cdot 4^M} \;<\; \frac{16}{3} \qquad (\forall M \ge 0)
+  \end{equation}
+  (\texttt{anchor\_telescoping\_exact}, \texttt{anchor\_telescoping\_lt\_16\_thirds}), while the large-torus refinement sum (without top anchor oscillation) obeys $\sum_{k=1}^K \frac{4}{4^{k-1}} = \frac{16}{3}(1 - 4^{-K}) < \frac{16}{3}$ (\texttt{large\_torus\_telescoping\_lt\_16\_thirds}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $L \ge 2$, $\lfloor L/2 \rfloor \ge 1$ and $\lceil L/2 \rceil < L$, and $2^{M+1} \le L < 2^{M+2}$ gives $2^M \le \lfloor L/2 \rfloor \le \lceil L/2 \rceil \le 2^{M+1}$. Applying \Cref{lem:pow2-frob}(iii) inductively gives~(ii) (and consecutive-integer pairs $\{a, a+1\}$ are preserved at every step; \texttt{balanced\_split\_pair\_lo}, \texttt{balanced\_split\_pair\_hi}). For~(iii), $\sum_{k=1}^M 4^{-(k-1)} = \frac{1 - 4^{-M}}{3/4} = \frac{4}{3}(1 - 4^{-M})$, so $4\cdot 4^{-M} + \frac{16}{3}(1 - 4^{-M}) = \frac{16}{3} - \frac{4}{3}4^{-M} < \frac{16}{3}$.
+\end{proof}
+
+\begin{lemma}[Exact Embedded-Rectangle RG Marginalization on $\T_L^2$ and $\Lambda_L$]\label{lem:rg-marg}
+Let $\mathcal{B}_{\mathrm{fine}} \prec \mathcal{B}_{\mathrm{coarse}}$ be any nested pair of rectangular product partitions of $\Omega_L \in \{\Lambda_L, \T_L^2\}$ whose coarse blocks $\tilde{B} \in \mathcal{B}_{\mathrm{coarse}}$ are all simply connected embedded rectangles (which holds on $\T_L^2$ whenever $R \ge 2$, including the $2\times 2$ anchor $\mathcal{B}_M^{\mathrm{anc}}$). Write $Y := E(\mathcal{B}_{\mathrm{coarse}})$ for the coarse skeleton edges and $X_{\tilde{B}} := E(\mathcal{B}_{\mathrm{fine}}|_{\tilde{B}}) \setminus \partial\tilde{B}$ for the interior edges of $\tilde{B}$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+  \item Every coarse edge $e \in Y$ belongs to the boundary $\partial\tilde{B}$ of at most $2$ distinct coarse blocks $\tilde{B} \in \mathcal{B}_{\mathrm{coarse}}$ (even in the $R = 2$ torus case, where two adjacent blocks share two boundary segments on opposite sides of the torus, each individual edge $e$ still lies on $\partial\tilde{B}$ of exactly $2$ distinct blocks).
+  \item Integrating out all interior edges $X = \bigsqcup_{\tilde{B}} X_{\tilde{B}}$ yields the exact coarse marginal measure on $G^{|Y|}$,
+  \begin{equation}\label{eq:coarse-marg}
+  \mu_{\mathcal{B}_{\mathrm{coarse}}}^{\Omega_L}(\dd y) \;=\; \frac{1}{Z_{\Omega_L, G}(\beta)} \prod_{\tilde{B} \in \mathcal{B}_{\mathrm{coarse}}} w_\beta^{*n_{\tilde{B}}}\big(W_{\partial\tilde{B}}(y_{\partial\tilde{B}})\big) \prod_{e \in Y} \dd y_e,
+  \end{equation}
+  and the conditional law of $X$ given $Y = y$ factorizes as $\mu_{\mathcal{B}_{\mathrm{fine}}}^{\Omega_L}(\dd x \mid y) = \bigotimes_{\tilde{B} \in \mathcal{B}_{\mathrm{coarse}}} \mu_{\tilde{B}}(\dd x_{\tilde{B}} \mid y_{\partial\tilde{B}})$, where each factor $\mu_{\tilde{B}}(\cdot \mid y_{\partial\tilde{B}})$ depends only on $y_{\partial\tilde{B}}$ and has density proportional to $\prod_{B \subset \tilde{B}} w_\beta^{*n_B}(W_{\partial B}(x_{\tilde{B}}, y_{\partial\tilde{B}}))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since each $\tilde{B}$ is a simply connected embedded rectangle (sides $< L$ on $\T_L^2$), no edge appears twice on $\partial\tilde{B}$ and the interior edge sets $\{X_{\tilde{B}}\}$ are pairwise disjoint and disjoint from $Y$. On $\T_L^2$ with $R \ge 2$, every horizontal (resp.\ vertical) edge lies on the bottom of one coarse block and the top of the adjacent coarse block (distinct because $R \ge 2$), proving~(i). Inside each $\tilde{B}$ (a $p\times r$ grid of sub-blocks $B_{a,c}$, here $p, r \in \{1, 2\}$), orient all sub-block boundaries counterclockwise so each shared interior segment $\sigma$ appears with opposite orientations in its two adjacent sub-blocks. Every interior vertex along a vertical interior segment has degree $2$ within that row of sub-blocks, so a Haar change of variables replaces its edge variables by the single segment holonomy $W_\sigma$, and Haar invariance, class-function property, and $w_\beta(U^{-1}) = w_\beta(U)$ give the exact two-block gluing identity $\int_{G^s} w_\beta^{*n_1}(A_1 W_\sigma) w_\beta^{*n_2}(W_\sigma^{-1} A_2)\,\dd U_\sigma = w_\beta^{*(n_1+n_2)}(A_1 A_2)$. Integrating all vertical interior segments per row leaves $r$ horizontal strips whose shared horizontal interior lines now have only degree-$2$ interior vertices; integrating those $r - 1$ horizontal lines yields $w_\beta^{*n_{\tilde{B}}}(W_{\partial\tilde{B}}(y_{\partial\tilde{B}}))$ identically. Fubini's theorem gives~\eqref{eq:coarse-marg} and the product factorization.
+\end{proof}
+
+\section{Proof of \texorpdfstring{\Cref{thm:torus-linear}}{Theorem 1.1}: Universal Torus Linear-Exponent LSI}\label{sec:proof-torus}
+
+\subsection{Haar-Averaged Li--Yau Floor, \texorpdfstring{$\alpha$}{alpha}-Quantile Paley--Zygmund, and \texorpdfstring{$C^2$}{C2} Mixing}\label{subsec:ly-pz}
+
+\begin{lemma}[General Heat-Kernel Minorization and $\alpha$-Quantile Binomial-Mixture Oscillation Decay]\label{lem:general-minor}
+Let $G \subset \U(d)$ be any compact connected matrix Lie group with $g_{\HS}$, real dimension $D = \dim_\R G$, and diameter $\diam(G)$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+  \item \textup{(Universal heat-kernel minorization)} There exist constants $c_0(G) > 0$ and $p_0(G) \in (0, 1]$ depending only on $G$ such that $w_\beta(U) \ge p_0(G)\,p_{c_0(G)/\beta}(U)$ for all $U \in G$ and all $\beta \ge 1$.
+  \item \textup{(Haar-averaged Li--Yau heat-kernel floor)} Since $\Ric_{g_{\HS}} \ge 0$, for every $t > 0$ and $U \in G$,
+  \begin{equation}\label{eq:ly-floor}
+  p_t(U) \;\ge\; \left(\frac{2 D t}{\diam(G)^2 + 2 D t}\right)^{D/2} e^{-D/2}\,\exp\!\left(-\frac{\diam(G)^2}{4 t}\right).
+  \end{equation}
+  \item \textup{($\alpha$-quantile Paley--Zygmund oscillation decay)} Assume~\eqref{eq:hk-minor} holds with $(c_0, p_0)$ for $\beta \ge \beta_1 \ge 1$. Then for every $\alpha \in (0, 1)$, every integer $n \ge 1$, and every $\beta \ge \beta_1$, with $A_0 := \frac{\diam(G)^2}{4\alpha p_0 c_0}$,
+  \begin{equation}\label{eq:osc-decay}
+  \osc\!\big(\log w_\beta^{*n}\big) \;\le\; \frac{A_0\,\beta}{n} + D\log(2 + \beta) + B_0(G, \alpha, p_0, c_0),
+  \end{equation}
+  where $B_0$ depends only on $(G, \alpha, p_0, c_0)$ (independent of $n$ and $\beta$).
+  \item \textup{(Uniform $C^2$ mixing at power-of-two scale $m_*(\beta) = 2^K = \Theta(\sqrt{\beta\log(2 + \beta)})$)} Under~\eqref{eq:hk-minor}, there exists $K_0(G) > 0$ (depending only on $(G, p_0, c_0, \beta_1)$) such that for all $\beta \ge \beta_1$, choosing $K \ge 1$ as the smallest integer with $2^{2K} \ge K_0(G)\,\beta\log(2 + \beta)$ (so $m_*(\beta) := 2^K = \Theta(\sqrt{\beta\log(2 + \beta)})$) yields for every $n \ge m_*(\beta)^2$:
+  \begin{equation}\label{eq:c2-mix}
+  \begin{aligned}
+  \big\|w_\beta^{*n} - 1\big\|_\infty &\;\le\; \frac{1}{10}, \\
+  \sup_{\|X\| = 1} \|X w_\beta^{*n}\|_\infty + \sup_{\|X\| = \|Y\| = 1} \|XY w_\beta^{*n}\|_\infty &\;\le\; \min\!\left(\frac{1}{20},\; \frac{\rho_{\LSI}(G)}{200\,(16\,m_*(\beta) - 10)}\right).
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(i)} On any compact connected matrix Lie group $G \subset \U(d)$ with $g_{\HS}$, $\Re\Tr(I - U) = \frac{1}{2}\|I - U\|_{\HS}^2 \le \frac{1}{2}\dist_G(I, U)^2$ (since chordal distance $\le$ geodesic distance in $\U(d)$). In geodesic normal coordinates on a ball $B(I, r_0)$ ($r_0 < \mathrm{inj}(G)$) where $\Re\Tr(I - \exp X) \ge \frac{1}{4}\|X\|_{\HS}^2$ and $\Re\Tr(I - U) \ge c_*>0$ on the compact complement $G \setminus B(I, r_0)$, integrating $e^{-\beta\Re\Tr(I - U)}$ yields the standard Laplace upper bound $Z_G(\beta) \le C_1(G)\,e^{d\beta}\,\beta^{-D/2}$ for all $\beta \ge 1$. Meanwhile, the classical Li--Yau Gaussian upper bound for compact $\Ric \ge 0$ manifolds~\cite[Theorem~4.1]{LiYau1986} gives $p_t(U) \le C_2(G)\,t^{-D/2}\exp(-c_1\dist_G(I, U)^2/(4t))$ for $t \in (0, 1]$ with $c_1 \in (0, 1)$. Choosing $c_0(G) := c_1 / 2$ matches the quadratic exponents $\frac{1}{2}\beta\dist_G^2 \le \frac{c_1\beta}{4 c_0}\dist_G^2$, giving $w_\beta(U)/p_{c_0/\beta}(U) \ge c_0^{D/2}/(C_1 C_2) =: p_0(G) > 0$ uniformly for all $U \in G$ and $\beta \ge 1$.
+
+\textbf{(ii)} By the classical Li--Yau parabolic Harnack inequality~\cite{LiYau1986} on compact $(G, g_{\HS})$ with $\Ric \ge 0$, for any $0 < s < t$ and $U, V \in G$, $p_s(V) \le p_t(U)\,(t/s)^{D/2}\exp(\dist_G(U,V)^2/(4(t-s)))$. Integrating $V$ against Haar probability measure $\dd V$ ($\int_G p_s(V)\,\dd V = 1$) and using $\dist_G(U,V) \le \diam(G)$ yields $p_t(U) \ge (s/t)^{D/2}\exp(-\diam(G)^2/(4(t-s)))$. Optimizing $s := \frac{2Dt}{\diam(G)^2 + 2Dt} t \in (0, t)$ gives $t - s = \frac{\diam(G)^2 t}{\diam(G)^2 + 2Dt}$ and $\frac{\diam(G)^2}{4(t-s)} = \frac{\diam(G)^2}{4t} + \frac{D}{2}$, proving~\eqref{eq:ly-floor}.
+
+\textbf{(iii)} Write $w_\beta = p_0\,p_{t_0} + (1 - p_0)\,r$ with $t_0 := c_0/\beta$ and $r \ge 0$ a probability density on $G$. Expanding the $n$-fold convolution as a binomial mixture with $M \sim \mathrm{Binomial}(n, p_0)$ and using $p_{t_0}^{*m} = p_{m t_0}$ plus Haar invariance of $r^{*(n-m)}$ gives
+\[
+\inf_{U \in G} w_\beta^{*n}(U) \;\ge\; \Prob(M \ge \alpha n p_0)\,\inf_{m \ge \max(1, \alpha n p_0)} \inf_{U \in G} p_{m t_0}(U).
+\]
+By Paley--Zygmund for $M \sim \mathrm{Binomial}(n, p_0)$ ($\E M = n p_0$, $\E[M^2] = n^2 p_0^2 + n p_0(1 - p_0)$), for every $\alpha \in (0, 1)$ and every integer $n \ge 1$,
+\[
+\Prob(M \ge \alpha n p_0) \;\ge\; (1 - \alpha)^2\,\frac{(\E M)^2}{\E[M^2]} \;=\; \frac{(1 - \alpha)^2}{1 + \frac{1 - p_0}{n p_0}} \;\ge\; (1 - \alpha)^2\,p_0
+\]
+(using $1 + \frac{1-p_0}{n p_0} \le \frac{1}{p_0}$ for all $n \ge 1$; Lean \texttt{paley\_zyg\_binomial\_cleared}, \texttt{paley\_zyg\_ratio\_ge\_p0}). For every $m \ge \max(1, \alpha n p_0)$, $t = m t_0 \ge \max(c_0/\beta, \alpha p_0 c_0 n / \beta)$, so~\eqref{eq:ly-floor} yields
+\[
+\inf_{U \in G} p_{m t_0}(U) \;\ge\; c_3(G, c_0)\,(2 + \beta)^{-D/2}\,\exp\!\left(-\frac{\diam(G)^2\,\beta}{4\alpha p_0 c_0\,n}\right).
+\]
+Meanwhile, Young's convolution inequality and the Gaussian lower bound $Z_G(\beta) \ge c_4(G) e^{d\beta} \beta^{-D/2}$ yield $\sup_U w_\beta^{*n}(U) \le \sup_U w_\beta(U) \le C_4(G)(2 + \beta)^{D/2}$. Taking the logarithm of the ratio $\sup w_\beta^{*n} / \inf w_\beta^{*n}$ proves~\eqref{eq:osc-decay}.
+
+\textbf{(iv)} Expand $w_\beta^{*n} - 1 = \sum_{m=0}^n \Prob(M = m)\,(p_{m t_0} * r^{*(n-m)} - 1)$ where $M \sim \mathrm{Binomial}(n, p_0)$ and $r = \frac{w_\beta - p_0 p_{t_0}}{1 - p_0}$ is a smooth probability density on $G$ (when $p_0 = 1$, $r \equiv 1$ trivially). Because $(G, g_{\HS})$ is compact and connected, $-\Delta_{g_{\HS}}$ has a strictly positive spectral gap $\lambda_1(G) > 0$, so $\|p_t - 1\|_{C^2(G)} \le C_5(G) e^{-\lambda_1(G) t}$ for all $t \ge 1$; since right convolution by any probability measure $r^{*(n-m)}$ is a contraction in $C^2(G)$ (left-invariant derivatives act only on the left factor), every term with $m \ge \frac{1}{2} p_0 n$ (for $n \ge \frac{2\beta}{p_0 c_0}$, so $m t_0 \ge 1$) obeys $\|p_{m t_0} * r^{*(n-m)} - 1\|_{C^2(G)} \le C_5(G) e^{-\frac{1}{2}\lambda_1(G) p_0 c_0 n / \beta}$. For $m < \frac{1}{2} p_0 n$, we have $\|p_{m t_0} * r^{*(n-m)} - 1\|_{C^2(G)} \le \max(\|r\|_{C^2}, \|p_{t_0}\|_{C^2}) + 1 \le C_6(G)(2 + \beta)^{D/2 + 2}$, while Hoeffding's inequality gives $\Prob(M < \frac{1}{2} p_0 n) \le \exp(-p_0^2 n / 2)$. Therefore,
+\[
+\big\|w_\beta^{*n} - 1\big\|_{C^2(G)} \;\le\; C_5(G)\,e^{-\frac{1}{2}\lambda_1(G) p_0 c_0 n / \beta} + C_6(G)(2 + \beta)^{D/2 + 2}\,e^{-p_0^2 n / 2}.
+\]
+Since $m_*(\beta) = 2^K \le 2\sqrt{K_0(G)\,\beta\log(2 + \beta)}$ grows only like $\sqrt{K_0}$ whereas the negative exponents in $e^{-\frac{1}{2}\lambda_1 p_0 c_0 K_0 \log(2+\beta)}$ and $e^{-\frac{1}{2} p_0^2 K_0 \beta\log(2+\beta)}$ grow linearly in $K_0$, choosing $K_0(G)$ sufficiently large (in particular satisfying $\frac{1}{2}\lambda_1(G) p_0 c_0 K_0(G) \ge 2$ and $\frac{1}{2} p_0^2 K_0(G) \ge D + 6$, and large enough to absorb $C_5(G)$, $C_6(G)$, and the factor $16 m_*(\beta) - 10$) ensures that for all $n \ge 2^{2K} \ge K_0(G)\,\beta\log(2 + \beta)$, both terms are strictly smaller than $\frac{1}{2}\min(\frac{1}{10}, \frac{\rho_{\LSI}(G)}{200(16 m_*(\beta) - 10)})$, proving~\eqref{eq:c2-mix}. Note that $K = \log_2 m_*(\beta) = O(\log(2 + \beta))$, so the $K + 1$ dyadic refinement steps contribute only $O_G(\log^2(2 + \beta))$ to the subleading term of~\eqref{eq:torus-linear-bound}.
+\end{proof}
+
+\subsection{Random-Scan Glauber Dobrushin--LSI and Pinsker--Young One-Scale Induction}\label{subsec:glauber-py}
+
+\begin{proposition}[Random-Scan Glauber Dobrushin--LSI Criterion on $G^{|E|}$, after Zegarlinski~\cite{Zegarlinski1996} and Otto--Reznikoff~\cite{OttoReznikoff2007}]\label{prop:glauber}
+Let $\nu(\dd U) = Z^{-1} e^{-H(U)} \prod_{e \in E} \dd U_e$ be a smooth probability measure on $(G^{|E|}, \bigoplus_{e \in E} g_{\HS})$. Assume every single-edge conditional law $\nu_e(\cdot \mid U_{-e})$ satisfies $\LSI(\rho_{\min}^{-1})$ uniformly in $U_{-e}$ ($\rho_{\min} > 0$), and $\sup_U \|\nabla_e \nabla_{e'} H(U)\|_{\mathrm{op}} \le \kappa_{ee'} = \kappa_{e'e}$ for $e \neq e'$. If $\max_{e \in E} \sum_{e' \neq e} \kappa_{ee'} \le \eta\,\rho_{\min}$ with $0 \le \eta < \sqrt{2} - 1$, then
+\begin{equation}\label{eq:glauber}
+C_{\mathrm{LS}}(\nu) \;\le\; \frac{1}{\rho_{\min}\,(1 - 2\eta - \eta^2)}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For smooth $f > 0$, set $(P_e f)(U) := \E_{\nu_e(\cdot \mid U_{-e})}[f]$, $g_e := \|\nabla_e \sqrt{f}\|_{g_{\HS}}$, $a_e := (\E_\nu[g_e^2])^{1/2}$, and $\mathcal{E}(f) := \sum_{e \in E} a_e^2$. Clearly $\nabla_e \sqrt{P_e f} = 0$. For $e' \neq e$ and $g_{\HS}$-unit $v \in T_{U_{e'}} G$, differentiating under the integral gives $\langle v, \nabla_{e'}(P_e f)\rangle = P_e(\langle v, \nabla_{e'} f\rangle) - \Cov_{\nu_e}(f, \phi)$, where $\phi(U_e) := \langle v, \nabla_{e'} H(U_e, U_{-e})\rangle$ is $\kappa_{ee'}$-Lipschitz in $\dist_G$. By Otto--Villani / Bobkov--Gentil--Ledoux~\cite{OttoVillani2000,BobkovGentilLedoux2001}, single-site $\LSI(\rho_{\min}^{-1})$ implies $T_2(\rho_{\min})$, so Kantorovich--Rubinstein duality and $\LSI(\rho_{\min}^{-1})$ on $\dd\tilde{\mu} = (f/P_e f)\,\dd\nu_e$ yield
+\[
+\big|\Cov_{\nu_e}(f, \phi)\big| \;\le\; (P_e f)\,\kappa_{ee'}\,W_2(\tilde{\mu}, \nu_e) \;\le\; \kappa_{ee'}\sqrt{\frac{2}{\rho_{\min}}(P_e f)\Ent_{\nu_e}(f)} \;\le\; \frac{2\kappa_{ee'}}{\rho_{\min}}\sqrt{(P_e f)\,P_e(g_e^2)}.
+\]
+Dividing by $2\sqrt{P_e f}$ and applying Cauchy--Schwarz gives $\|\nabla_{e'}\sqrt{P_e f}\|_{g_{\HS}} \le \sqrt{P_e(g_{e'}^2)} + \frac{\kappa_{ee'}}{\rho_{\min}}\sqrt{P_e(g_e^2)}$. Squaring via Young's inequality $(x+y)^2 \le (1 + \varepsilon)x^2 + (1 + \varepsilon^{-1})y^2$ with $\varepsilon := \kappa_{ee'}/\rho_{\min}$ (when $\kappa_{ee'} > 0$, directly when $\kappa_{ee'} = 0$), taking $\E_\nu[\,\cdot\,]$, and summing over $e' \neq e$ gives
+\[
+\mathcal{E}(P_e f) \;\le\; \sum_{e' \neq e} \left(1 + \frac{\kappa_{ee'}}{\rho_{\min}}\right) a_{e'}^2 + \sum_{e' \neq e}\left(\frac{\kappa_{ee'}}{\rho_{\min}} + \frac{\kappa_{ee'}^2}{\rho_{\min}^2}\right) a_e^2.
+\]
+Averaging over $e \in E$, using $\kappa_{ee'} = \kappa_{e'e}$, $\sum_{e' \neq e} \kappa_{ee'} \le \eta\rho_{\min}$, and $\sum_{e' \neq e} \kappa_{ee'}^2 \le (\sum_{e'\neq e}\kappa_{ee'})^2 \le \eta^2\rho_{\min}^2$ yields the energy contraction
+\begin{equation}\label{eq:glauber-contraction}
+\frac{1}{|E|}\sum_{e \in E} \mathcal{E}(P_e f) \;\le\; \vartheta\,\mathcal{E}(f), \qquad \vartheta \;:=\; 1 - \frac{1 - 2\eta - \eta^2}{|E|} \;<\; 1.
+\end{equation}
+Define the random-scan Markov operator $\mathcal{P} f := \frac{1}{|E|}\sum_{e \in E} P_e f$ on $L^1(\nu)$. By convexity of $t \mapsto t\log t$ and the single-site entropy chain rule $\Ent_\nu(f) = \E_\nu[\Ent_{\nu_e}(f)] + \Ent_\nu(P_e f) \le \frac{2}{\rho_{\min}} a_e^2 + \Ent_\nu(P_e f)$, averaging over $e \in E$ yields
+\[
+\Ent_\nu(f) \;\le\; \frac{2}{|E|\rho_{\min}}\,\mathcal{E}(f) + \frac{1}{|E|}\sum_{e \in E} \Ent_\nu(P_e f).
+\]
+Applying this inductively to each smooth strictly positive function $P_{e_t}\cdots P_{e_1} f$ and summing over all $T$-tuples $(e_1,\dots,e_T) \in E^T$ using~\eqref{eq:glauber-contraction} gives
+\[
+\Ent_\nu(f) \;\le\; \frac{2}{|E|\rho_{\min}}\left(\sum_{t=0}^{T-1}\vartheta^t\right)\mathcal{E}(f) + \frac{1}{|E|^T}\sum_{e_1,\dots,e_T} \Ent_\nu(P_{e_T}\cdots P_{e_1} f).
+\]
+Because $G^{|E|}$ is compact and $H$ is smooth, $\nu$ satisfies a qualitative finite LSI constant $C_{\mathrm{qual}}(\nu) < \infty$ by~\eqref{eq:holley-stroock}, so the remainder is bounded by $2 C_{\mathrm{qual}}(\nu)\,\vartheta^T \mathcal{E}(f) \to 0$ as $T \to \infty$. Letting $T \to \infty$ yields $\Ent_\nu(f) \le \frac{2}{\rho_{\min}(1 - 2\eta - \eta^2)}\mathcal{E}(f)$, proving~\eqref{eq:glauber}.
+\end{proof}
+
+\begin{lemma}[Cyclic Cross-Hessian and Pinsker--Young One-Scale LSI Recurrence]\label{lem:py}
+Let $\mathcal{B}_{\mathrm{fine}} \prec \mathcal{B}_{\mathrm{coarse}}$ be any nested pair of simply connected embedded rectangular partitions of $\Omega_L \in \{\Lambda_L, \T_L^2\}$ with $P_{\max} := \max_{\tilde{B} \in \mathcal{B}_{\mathrm{coarse}}} |\partial\tilde{B}|$ and $\Gamma^2 := P_{\max}\,d\,\beta^2$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+  \item \textup{(Per-block cross-Hessian)} Assume $\|w_\beta^{*n} - 1\|_\infty \le \varepsilon_0 < 1$, $\sup_{\|X\|=1}\|X w_\beta^{*n}\|_\infty \le \varepsilon_1$, and $\sup_{\|X\|=\|Y\|=1}\|XY w_\beta^{*n}\|_\infty \le \varepsilon_2$. Then for every simply connected block $B$ (distinct boundary edges) and distinct $e \neq e'$ on $\partial B$,
+  \[
+  \sup_Y \big\|\nabla_e \nabla_{e'} \log w_\beta^{*n}(W_{\partial B}(Y))\big\|_{\mathrm{op}} \;\le\; \frac{\varepsilon_2}{1 - \varepsilon_0} + \left(\frac{\varepsilon_1}{1 - \varepsilon_0}\right)^2.
+  \]
+  \item \textup{(Pinsker--Young one-scale induction)} If $\mu_{\mathcal{B}_{\mathrm{coarse}}}^{\Omega_L}$ satisfies $\LSI(C_{\mathrm{coarse}})$ and every conditional law $\mu_{\tilde{B}}(\cdot \mid y_{\partial\tilde{B}})$ satisfies $\LSI(C_{\mathrm{cond}})$ uniformly in $y$, then with $\widetilde{C} := \max(C, 1)$, $\mu_{\mathcal{B}_{\mathrm{fine}}}^{\Omega_L}$ satisfies $\LSI(C_{\mathrm{fine}})$ with
+  \begin{equation}\label{eq:py-rec}
+  \widetilde{C}_{\mathrm{fine}} \;\le\; \Big(2 + (1 + 4\Gamma^2)\,C_{\mathrm{cond}}\Big)\,\widetilde{C}_{\mathrm{coarse}}
+  \end{equation}
+  (\texttt{pinsker\_young\_torus\_shadow}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(i)} Since $e \neq e'$ each appear once on $\partial B$, cyclic invariance of $F := \log w_\beta^{*n} = \log(1 + \psi)$ reorders $W_{\partial B}(s,t) = V_0 e^{s\tilde{X}} e^{t\tilde{Y}}$ for $g_{\HS}$-unit $\tilde{X}, \tilde{Y}$ independent of $(s,t)$, yielding $\nabla_e \nabla_{e'} F(X,Y) = (\tilde{X}\tilde{Y}\psi)/(1+\psi) - (\tilde{X}\psi)(\tilde{Y}\psi)/(1+\psi)^2$.
+
+\textbf{(ii)} Write $g(y) := \E_{\mu(\cdot \mid y)}[f]$ where $\mu(\cdot \mid y) = \bigotimes_{\tilde{B}} \mu_{\tilde{B}}(\cdot \mid y_{\partial\tilde{B}})$ by \Cref{lem:rg-marg}(ii). The entropy chain rule gives $\Ent(f) = \E[\Ent_{\mu(\cdot \mid Y)}(f)] + \Ent_{\mu_{\mathcal{B}_{\mathrm{coarse}}}}(g)$. Differentiating $g$ along $e \in Y$ yields $\nabla_e g = \E[\nabla_e f] - \Cov(f, \nabla_e H)$ where $H = -\sum_{B \in \mathcal{B}_{\mathrm{fine}}} \log w_\beta^{*n_B}(W_{\partial B})$, so Young's inequality gives
+\[
+\frac{\|\nabla_Y g\|^2}{4g} \;\le\; 2\,\E\big[\|\nabla_Y \sqrt{f}\|^2\big] + \frac{\|\Cov(f, \nabla_Y H)\|^2}{2g}.
+\]
+By \Cref{lem:rg-marg}(i), each outer edge $e \in Y$ lies on $\partial\tilde{B}$ for at most $2$ coarse blocks $\tilde{B}$ (and within each $\tilde{B}$ on a unique sub-block $B \subset \tilde{B}$). Writing $\Phi_{\tilde{B}, e} := -\nabla_e \log w_\beta^{*n_B}(W_{\partial B})$, the 2-term inequality $(a+b)^2 \le 2(a^2+b^2)$ (\texttt{two\_term\_sq\_bound}) gives $\|\Cov(f, \nabla_Y H)\|^2 \le 2\sum_{\tilde{B}} \sum_{e \in \partial\tilde{B}} \|\Cov(f, \Phi_{\tilde{B}, e})\|^2$. Since $\|\nabla \log w_\beta^{*n}\|_\infty \le \|\nabla \log w_\beta\|_\infty \le \sqrt{d}\,|\beta|$ (as $\frac{\dd}{\dd s}|_{s=0}\Re\Tr(U e^{sX}) = \Re\Tr(UX)$ has $g_{\HS}$-norm $\le \|U\|_{\HS} = \sqrt{d}$ and convolution averages gradients), $\|\Phi_{\tilde{B}}\|_2^2 \le |\partial\tilde{B}| d\beta^2 \le \Gamma^2$. Applying Pinsker's inequality to each factor $\mu_{\tilde{B}}(\cdot \mid y_{\partial\tilde{B}})$ (noting trivial $1\times 1$ blocks contribute $0$) and Minkowski + Cauchy--Schwarz over $\mu_{-\tilde{B}}$ yields
+\[
+\frac{\|\Cov(f, \nabla_Y H)\|^2}{2g} \;\le\; 2\,\Gamma^2 \sum_{\tilde{B}} \E_{\mu(\cdot \mid y)}\!\big[\Ent_{\mu_{\tilde{B}}}(f)\big].
+\]
+Applying the per-block conditional LSI $\E_{\mu(\cdot \mid y)}[\Ent_{\mu_{\tilde{B}}}(f)] \le 2 C_{\mathrm{cond}}\,\E_{\mu(\cdot \mid y)}[\|\nabla_{X_{\tilde{B}}}\sqrt{f}\|_{g_{\HS}}^2]$ to each block $\tilde{B}$ and summing over the pairwise disjoint interior edge sets $\{X_{\tilde{B}}\}$ gives
+\[
+\frac{\|\Cov(f, \nabla_Y H)\|^2}{2g} \;\le\; 4\,C_{\mathrm{cond}}\,\Gamma^2\,\E_{\mu(\cdot \mid y)}\!\big[\|\nabla_X \sqrt{f}\|_{g_{\HS}}^2\big].
+\]
+Meanwhile, tensorization of $\LSI(C_{\mathrm{cond}})$ on the product law $\mu(\cdot \mid y) = \bigotimes_{\tilde{B}} \mu_{\tilde{B}}(\cdot \mid y_{\partial\tilde{B}})$ gives $\E[\Ent_{\mu(\cdot \mid Y)}(f)] \le 2 C_{\mathrm{cond}}\,\E[\|\nabla_X \sqrt{f}\|_{g_{\HS}}^2]$. Applying $\LSI(C_{\mathrm{coarse}})$ to $g$ in the entropy chain rule therefore yields
+\[
+\Ent(f) \;\le\; 2\,(2 C_{\mathrm{coarse}})\,\E\big[\|\nabla_Y \sqrt{f}\|_{g_{\HS}}^2\big] + 2\,C_{\mathrm{cond}}\big(1 + 4 C_{\mathrm{coarse}}\Gamma^2\big)\,\E\big[\|\nabla_X \sqrt{f}\|_{g_{\HS}}^2\big],
+\]
+so $C_{\mathrm{fine}} \le \max(2 C_{\mathrm{coarse}},\, C_{\mathrm{cond}}(1 + 4 C_{\mathrm{coarse}}\Gamma^2))$, which implies~\eqref{eq:py-rec}.
+\end{proof}
+
+\subsection{Assembly Across All Three Torus Regimes}\label{subsec:proof-thm11}
+
+\begin{proof}[Proof of \Cref{thm:torus-linear}]
+First consider the bounded-coupling regime $0 \le \beta < \beta_1$. Since $\osc(\log w_\beta) \le 2d\beta_1$, the uniform Doeblin bound $w_\beta \ge \eta_1 := e^{-2d\beta_1}$ holds on $G$. Writing $w_\beta = \eta_1 + (1 - \eta_1)\tilde{r}$ yields
+\[
+\|w_\beta^{*n} - 1\|_{C^2(G)} \;\le\; (1 - \eta_1)^{n-1}\,\|w_\beta - 1\|_{C^2(G)} \qquad (n \ge 1),
+\]
+so choosing a fixed power of two $m_1 = 2^{K_1} = m_1(G, \beta_1)$ large enough ensures~\eqref{eq:c2-mix} holds for all $n \ge m_1^2$ uniformly in $\beta \in [0, \beta_1]$. For $L \ge 2m_1$, applying the power-of-two Frobenius partition of \Cref{lem:pow2-frob} at scale $m_1 = 2^{K_1}$ with \Cref{prop:glauber} (giving $C_{\mathrm{coarse}} \le 2\rho_{\LSI}(G)^{-1}$) and one-step Pinsker--Young (\Cref{lem:py}(ii)) from $\mathcal{B}_{K_1}$ directly to $P(\Omega_L)$ (whose conditional Holley--Stroock constant is at most $\rho_{\LSI}(G)^{-1} e^{2d\beta_1(2m_1-1)^2}$), and for $1 \le L < 2m_1$ applying~\eqref{eq:holley-stroock} directly ($\le \rho_{\LSI}(G)^{-1} e^{8dm_1^2\beta_1}$), establishes a finite constant $C(G, \beta_1)$ independent of $L \ge 1$ and $\beta \in [0, \beta_1]$, absorbed into $C_G^{(0)}$.
+
+Now fix $\beta \ge \beta_1$ and let $K \ge 1$ be the smallest integer with $2^{2K} \ge K_0(G)\,\beta\log(2 + \beta)$ so that $m_*(\beta) := 2^K = \Theta(\sqrt{\beta\log(2 + \beta)})$ satisfies~\eqref{eq:c2-mix} for all $n \ge m_*(\beta)^2$. We consider all $L \ge 1$ on $\T_L^2$ in three exhaustive regimes (the open-box case $\Lambda_L$ is covered identically: Regimes~1 and~2 handle $L \ge 2$ without the $R \ge 2$ constraint, and for $\Lambda_1$ a single plaquette gives $C_{\mathrm{LS}}(\mu_{\Lambda_1, G, \beta}) \le \rho_{\LSI}(G)^{-1} e^{2d\beta}$ by~\eqref{eq:holley-stroock}):
+
+\textbf{Regime 1: Large tori $L \ge 2 m_*(\beta) = 2^{K+1}$.}
+Form the power-of-two Frobenius partition $\mathcal{B}_K$ of \Cref{lem:pow2-frob}. Every block $B \in \mathcal{B}_K$ is a simply connected embedded rectangle of side lengths in $[2^K, 2^{K+1} - 1]$ and area $n_B \ge 4^K = m_*(\beta)^2$, and each coarse edge $e \in E(\mathcal{B}_K)$ lies on at most $2$ blocks (\Cref{lem:rg-marg}(i)), with interaction degree $\le 2(8m_*(\beta) - 5) = 16m_*(\beta) - 10$. By~\eqref{eq:c2-mix}, every single-edge conditional law of $\mu_{\mathcal{B}_K}^{\T_L^2}$ has $\rho_{\min} \ge \rho_{\LSI}(G)(\frac{9}{11})^2$, and \Cref{lem:py}(i) gives per-block $\kappa_{\mathrm{op}} \le \frac{10}{9}\varepsilon_2 + (\frac{10}{9}\varepsilon_1)^2 \le \frac{\rho_{\LSI}(G)}{100(16m_*(\beta) - 10)}$, so $\eta \le \frac{1}{50} < \sqrt{2} - 1$. Thus \Cref{prop:glauber} yields a volume- and coupling-uniform coarse LSI constant $C_{\mathrm{coarse}} \le 2\rho_{\LSI}(G)^{-1}$.
+
+Now refine top-down $\mathcal{B}_K \succ \mathcal{B}_{K-1} \succ \dots \succ \mathcal{B}_0 \succ \mathcal{B}_{-1} = P(\T_L^2)$ via \Cref{lem:pow2-frob}(iii). At step $k \in \{K, \dots, 1\}$ ($\mathcal{B}_k \to \mathcal{B}_{k-1}$), each macro-block splits into $4$ sub-blocks of area $\ge 4^{k-1}$ and perimeter $P_{\max} \le 8\cdot 2^k \le 8 m_*(\beta)$, so by~\eqref{eq:holley-stroock} and~\eqref{eq:osc-decay},
+\[
+C_{\mathrm{cond}}^{(k)} \;\le\; \rho_{\LSI}(G)^{-1}\,\exp\!\left(\frac{4 A_0\,\beta}{4^{k-1}} + 4 D\log(2 + \beta) + 4 B_0\right),
+\]
+and $1 + 4\Gamma_k^2 \le 1 + 32 m_*(\beta) d\beta^2 \le C_1'(G)(2 + \beta)^3$. At the bottom step $\mathcal{B}_0 \to P(\T_L^2)$, each block of $\mathcal{B}_0$ has side lengths in $\{1, 2\}$ (at most $4$ unit plaquettes, each with $\osc(\log w_\beta) \le 2d\beta$), giving $C_{\mathrm{cond}}^{(0)} \le \rho_{\LSI}(G)^{-1} e^{8d\beta}$. Applying \Cref{lem:py}(ii) across all $K + 1 = O(\log(2 + \beta))$ steps multiplies the $O((2+\beta)^3 e^{4D\log(2+\beta)+4B_0})$ factors (contributing $O_G(\log^2(2+\beta))$ to the exponent) and sums the linear-in-$\beta$ exponents via \Cref{lem:anchor}(iii):
+\[
+8d\,\beta + \sum_{k=1}^{K} \frac{4 A_0\,\beta}{4^{k-1}} \;=\; \left(8d + \frac{16}{3}(1 - 4^{-K})\,A_0\right)\beta \;<\; \left(8d + \frac{16}{3}\,A_0\right)\beta.
+\]
+
+\textbf{Regime 2: Critical and small tori $2 \le L < 2 m_*(\beta)$.}
+Set $M := \lfloor \log_2 L \rfloor - 1 \ge 0$ (so $2^{M+1} \le L < 2^{M+2}$ and $M \le K$) and form the $2\times 2$ embedded-torus dyadic anchor $\mathcal{B}_M^{\mathrm{anc}} \succ \dots \succ \mathcal{B}_0^{\mathrm{anc}} \succ P(\T_L^2)$ of \Cref{lem:anchor}. On the top $2\times 2$ torus $\mathcal{B}_M^{\mathrm{anc}}$, the coarse marginal $\mu_{\mathcal{B}_M^{\mathrm{anc}}}^{\T_L^2}$ lives on $G^{4L}$ with Haar reference LSI constant $\rho_{\LSI}(G)^{-1}$ (independent of $L$ by tensorization) and a potential consisting of \emph{only four} block terms $w_\beta^{*n_B}$ ($n_B \ge 4^M$). By~\eqref{eq:holley-stroock} and~\eqref{eq:osc-decay},
+\[
+C_{\mathrm{LS}}\big(\mu_{\mathcal{B}_M^{\mathrm{anc}}}^{\T_L^2}\big) \;\le\; \rho_{\LSI}(G)^{-1}\,\exp\!\left(\frac{4 A_0\,\beta}{4^M} + 4 D\log(2 + \beta) + 4 B_0\right).
+\]
+Refining down all $M + 1 \le K + 1 = O(\log(2+\beta))$ levels via \Cref{lem:rg-marg,lem:py}(ii) (every macro-block has perimeter $\le 4\lceil L/2\rceil \le 4 m_*(\beta)$, so $\Gamma_k^2 \le C_1'(G)(2+\beta)^3$) yields total linear-in-$\beta$ exponent bounded by~\eqref{eq:anchor-telescoping}:
+\[
+8d\,\beta + \frac{4 A_0\,\beta}{4^M} + \sum_{k=1}^{M} \frac{4 A_0\,\beta}{4^{k-1}} \;=\; \left(8d + \Big(\frac{16}{3} - \frac{4}{3\cdot 4^M}\Big)A_0\right)\beta \;<\; \left(8d + \frac{16}{3}\,A_0\right)\beta,
+\]
+with identical $O_G(\log^2(2+\beta))$ subleading terms.
+
+\textbf{Regime 3: Unit torus $L = 1$.}
+On $\T_1^2$, there are $2$ edges $(U_1, U_2) \in G^2$ and $1$ plaquette $W_q = U_1 U_2 U_1^{-1} U_2^{-1}$, so~\eqref{eq:holley-stroock} gives $C_{\mathrm{LS}}(\mu_{\T_1^2, G, \beta}) \le \rho_{\LSI}(G)^{-1} e^{2d\beta}$, strictly dominated by~\eqref{eq:torus-linear-bound} (\texttt{torus\_L1\_dominated}).
+\end{proof}
+
+\begin{remark}[Antiferromagnetic Extension $\beta < 0$]\label{rem:antiferro}
+When $-I \in G$ (e.g., $\U(N)$, $\SU(2k)$, $\SO(2k)$, $\mathrm{Sp}(N)$), $-I$ lies in the center $Z(G)$ and acts directly on the single-plaquette kernel via $w_{-b}(U) = w_b(-U)$ ($b = |\beta| > 0$). Thus~\eqref{eq:hk-minor} becomes $w_{-b} \ge p_0\,(\delta_{-I} * p_{c_0/b})$; because $-I \in Z(G)$, the $m$-fold convolution satisfies $(\delta_{-I} * p_{t_0})^{*m} = \delta_{(-I)^m} * p_{m t_0}$, which leaves $\inf_{U \in G}$ (by translation invariance of~\eqref{eq:ly-floor}) and the $C^2$ contraction in \Cref{lem:general-minor}(iv) unchanged for \emph{every} $L \ge 1$ (including odd $L$ on $\T_L^2$, without any edge sign-flip), yielding~\eqref{eq:torus-linear-bound} with the identical leading coefficient $8d + \frac{16}{3}A_0(G)$.
+
+For $G = \SU(N)$ ($N \ge 3$ odd) at $\beta = -b < 0$, the minimum of $\Re\Tr(U)$ is attained at the two isolated central elements $\zeta_\pm := e^{\pm 2\pi i \lfloor N/2 \rfloor / N} I_N \in Z(\SU(N))$ (where $\Re\Tr(\zeta_\pm) = -N\cos(\pi/N)$ and the Hessian is nondegenerate with local curvature ratio $\cos(\pi/N) > 0$). Define the finite global quadratic ratio
+\[
+M_N \;:=\; \sup_{U \in \SU(N)\setminus\{\zeta_+,\zeta_-\}} \frac{2\big(\Re\Tr(U) + N\cos(\pi/N)\big)}{\min_{\sigma \in \{\pm\}} \dist_{\SU(N)}(U, \zeta_\sigma)^2} \;\in\; \big[\cos(\pi/N), \infty\big),
+\]
+which is finite by compactness of $\SU(N)$ and nondegeneracy at $\zeta_\pm$. With $c_1 \in (0, 1)$ and $C_2$ from the Li--Yau Gaussian upper bound in \Cref{lem:general-minor}(i) and the Laplace upper bound $Z_{\SU(N)}(-b) \le C_1^-(N)\,e^{b N\cos(\pi/N)}\,b^{-D/2}$ ($b \ge 1$), setting $c_0^-(N) := \frac{c_1}{2 M_N}$ and $p_0^-(N) := \frac{(c_0^-(N))^{D/2}}{C_1^-(N)\,C_2}$ gives the central-mixture minorization $w_{-b} \ge p_0^-(N)\,(\mu_0 * p_{c_0^-(N)/b})$ for all $b \ge 1$, where $\mu_0 := \frac{1}{2}(\delta_{\zeta_+} + \delta_{\zeta_-})$ is a central probability measure on $Z(\SU(N))$. Since $\mu_0$ commutes with $p_t$, $(\mu_0 * p_{t_0})^{*m} = \mu_0^{*m} * p_{m t_0}$ preserves both $\inf_{U \in \SU(N)} p_{m t_0}(U)$ and the $C^2$ convolution contraction $\|(\mu_0^{*m} * p_{m t_0}) - 1\|_{C^2} \le \|p_{m t_0} - 1\|_{C^2}$. Running the identical proof of \Cref{lem:general-minor}(iii)--(iv) and \Cref{thm:torus-linear} yields~\eqref{eq:torus-linear-bound} for all $L \ge 1$ and $\beta = -b < 0$ with leading coefficient $8N + \frac{16}{3} A_0^-(N)$, where $A_0^-(N) := \frac{\diam(\SU(N))^2}{4\alpha\,p_0^-(N)\,c_0^-(N)}$. Finally, for context, the antiferromagnetic odd-orthogonal case $G = \SO(2k+1)$ ($\beta \le 0$) is treated separately at constant mixing scale in the archival companion~\cite{Eriksson2026d}.
+\end{remark}
+
+\section{Proof of \texorpdfstring{\Cref{thm:explicit-exponents}}{Theorem 1.2}: Asymptotically Sharp Minorizations for \texorpdfstring{$\U(1)$}{U(1)}, \texorpdfstring{$\SU(2)$}{SU(2)}, and \texorpdfstring{$\SO(3)$}{SO(3)}}\label{sec:explicit}
+
+\begin{proof}[Proof of \Cref{thm:explicit-exponents}]
+We prove the explicit minorizations~\eqref{eq:sharp-p0-u1}--\eqref{eq:sharp-p0-so3} at $t_0 := \frac{1}{2\beta}$ using exact Poisson summation, the exact change of variables $u = 2\sin(\theta/2)$ for the normalizing constants, and elementary inequalities verified in \texttt{C02}--\texttt{C03}.
+
+\textbf{1. Group $\U(1)$ ($d = 1$, $D = 1$, $\diam(\U(1), g_{\HS}) = \pi$).}
+For $U = e^{i\theta}$ ($\theta \in [-\pi, \pi]$), $\dist(1, e^{i\theta}) = |\theta|$, $w_\beta(\theta) = e^{-\beta(1-\cos\theta)}/(e^{-\beta}I_0(\beta))$, and the normalized heat kernel at $t_0 = \frac{1}{2\beta}$ is
+\[
+p_{1/(2\beta)}^{\U(1)}(\theta) \;=\; \sqrt{2\pi\beta}\sum_{k \in \Z} e^{-\beta(\theta + 2\pi k)^2 / 2}.
+\]
+Because $1 - \cos\theta \le \frac{\theta^2}{2}$ for all $\theta \in \R$, the $k = 0$ term obeys $e^{-\beta\theta^2/2} \le e^{-\beta(1-\cos\theta)}$ identically. For $|k| \ge 1$ and $\theta \in [-\pi, \pi]$, $|\theta + 2\pi k| \ge (2|k| - 1)\pi$, so for all $\beta \ge 1$ (using $\frac{\pi^2}{2} - 2 > 2.9348 > 2.93$ from \texttt{C02}),
+\[
+\sum_{k \neq 0} e^{-\beta(\theta + 2\pi k)^2 / 2} \;\le\; 2\sum_{m=1}^{\infty} e^{-\beta(2m-1)^2\pi^2/2} \;\le\; 3\,e^{-\beta\pi^2/2} \;\le\; 3\,e^{-2.93\beta}\,e^{-\beta(1-\cos\theta)}.
+\]
+For the normalizing constant $e^{-\beta}I_0(\beta) = \frac{1}{\pi}\int_0^\pi e^{-\beta(1-\cos\theta)}\,\dd\theta$, substitute $u := 2\sin(\theta/2) \in [0, 2]$, so $1 - \cos\theta = \frac{u^2}{2}$ and $\dd\theta = \frac{\dd u}{\sqrt{1 - u^2/4}}$. On $u \in [0, 1]$, $(1 + \frac{u^2}{4})^2(1 - \frac{u^2}{4}) = 1 + \frac{u^2}{4}(1 - \frac{u^2}{4} - \frac{u^4}{16}) \ge 1$, so $(1 - u^2/4)^{-1/2} \le 1 + \frac{u^2}{4}$, while on $u \in [1, 2]$, $e^{-\beta u^2/2} \le e^{-\beta/2}$ and $\int_1^2 (1 - u^2/4)^{-1/2}\,\dd u = \frac{2\pi}{3}$. Integrating $(1 + \frac{u^2}{4})e^{-\beta u^2/2}$ over $[0, \infty)$ yields the exact all-$\beta > 0$ bound
+\begin{equation}\label{eq:bessel-u1-upper}
+e^{-\beta} I_0(\beta) \;\le\; \frac{1}{\sqrt{2\pi\beta}}\!\left(1 + \frac{1}{4\beta}\right) + \frac{2}{3}\,e^{-\beta/2} \qquad (\forall \beta > 0).
+\end{equation}
+Combining~\eqref{eq:bessel-u1-upper} with the wrap-around bound proves~\eqref{eq:sharp-p0-u1} for all $\beta \ge 1$. Since $\beta \mapsto \sqrt{\beta}\,e^{-\beta/2}$ is strictly decreasing for $\beta > 1$, the lower bound in~\eqref{eq:sharp-p0-u1} is strictly increasing on $[1, \infty)$; \texttt{C02} evaluates it analytically to $> 0.9428 > \frac{4}{5}$ for all $\beta \ge 10$, $> 0.9873$ for all $\beta \ge 20$, and $> 0.9975 > \frac{99}{100}$ for all $\beta \ge 100$. Setting $\alpha = p_0 = \frac{99}{100}$ (valid for all $\beta \ge 100$), \texttt{C02} verifies
+\[
+A_0\big(\U(1); \tfrac{99}{100}, \tfrac{99}{100}, \tfrac{1}{2}\big) \;=\; \frac{\pi^2}{2\,(99/100)^2} \;<\; 5.0350 \;<\; 5.04,
+\]
+discharging Lean \texttt{u1\_torus\_exponent\_35} (\texttt{A0\_hi <= 504}) and giving $8(1) + \frac{16}{3}A_0 < 34.8534 < 35$ (ideal limit $8 + \frac{8\pi^2}{3} \in (34.318, 34.320)$), proving~\eqref{eq:u1-35} (and for $\beta \le 0$ since $-I \in \U(1)$).
+
+\textbf{2. Group $\SU(2)$ ($d = 2$, $D = 3$, $\diam(\SU(2), g_{\HS}) = \sqrt{2}\,\pi$).}
+Every $U \in \SU(2)$ has eigenvalues $e^{\pm i\phi}$ ($\phi \in [0, \pi]$) with $\dist(I, U) = \sqrt{2}\,\phi$, $\Re\Tr(U) = 2\cos\phi$, Haar density $\frac{2}{\pi}\sin^2\phi\,\dd\phi$, and $Z_{\SU(2)}(\beta) = I_1(2\beta)/\beta$. Substituting $u := 2\sin(\phi/2) \in [0, 2]$ gives $2(1-\cos\phi) = u^2$ and $\sin^2\phi\,\dd\phi = u^2\sqrt{1 - u^2/4}\,\dd u \le u^2\,\dd u$ everywhere on $[0, 2]$, yielding the exact all-$\beta > 0$ upper bound with zero remainder:
+\begin{equation}\label{eq:bessel-su2-upper}
+e^{-2\beta}\frac{I_1(2\beta)}{\beta} \;=\; \frac{2}{\pi}\int_0^2 u^2\sqrt{1 - u^2/4}\,e^{-\beta u^2}\,\dd u \;<\; \frac{2}{\pi}\int_0^\infty u^2 e^{-\beta u^2}\,\dd u \;=\; \frac{1}{2\sqrt{\pi}\,\beta^{3/2}} \qquad (\forall \beta > 0).
+\end{equation}
+Under $g_{\HS}$, the Casimir eigenvalue of spin $j \in \frac{1}{2}\Z_{\ge 0}$ is $2j(j+1) = \frac{1}{2}((2j+1)^2 - 1)$, so Poisson summation of $p_t^{\SU(2)}(\phi) = \sum_{n=1}^\infty n\frac{\sin(n\phi)}{\sin\phi} e^{-t(n^2-1)/2}$ at $t_0 = \frac{1}{2\beta}$ gives the exact identity
+\begin{equation}\label{eq:su2-poisson}
+p_{1/(2\beta)}^{\SU(2)}(\phi) \;=\; e^{\frac{1}{4\beta}}\,\big(2\sqrt{\pi}\,\beta^{3/2}\big)\,\frac{1}{\sin\phi}\sum_{k \in \Z} (\phi + 2\pi k)\,e^{-\beta(\phi + 2\pi k)^2}.
+\end{equation}
+Notice that the prefactor $2\sqrt{\pi}\,\beta^{3/2}$ cancels~\eqref{eq:bessel-su2-upper} identically. We bound $S(\phi)/\sin\phi := \frac{1}{\sin\phi}\sum_{k\in\Z} (\phi + 2\pi k)e^{-\beta(\phi+2\pi k)^2}$ relative to $e^{-2\beta(1-\cos\phi)}$ on two zones:
+\begin{itemize}[nosep]
+  \item \emph{Core zone $\phi \in [0, \frac{\pi}{2}]$:} Pair $k$ and $-k$ symmetrically for every $k \ge 1$. Writing $H_k(x) := (x + 2\pi k)e^{-\beta(x + 2\pi k)^2}$, the Mean Value Theorem gives $H_k(\phi) + H_{-k}(\phi) = H_k(\phi) - H_k(-\phi) = 2\phi\,H_k'(\xi)$ for some $\xi \in (-\phi, \phi)$. Since $|\xi + 2\pi k| \ge 2\pi k - \frac{\pi}{2} \ge \frac{3\pi}{2}$ and $2\beta(3\pi/2)^2 \ge \frac{9\pi^2}{2} > 44 > 1$ for all $\beta \ge 1$, we have $H_k'(\xi) = (1 - 2\beta(\xi + 2\pi k)^2)e^{-\beta(\xi + 2\pi k)^2} < 0$. Hence every $(k, -k)$ pair is strictly nonpositive on $[0, \frac{\pi}{2}]$ (vanishing at $\phi = 0$), so $S(\phi)/\sin\phi \le \frac{\phi}{\sin\phi} e^{-\beta\phi^2}$ uniformly on $[0, \frac{\pi}{2}]$. For $f(u) := 1 - \frac{u}{6} - e^{-u/4}$ on $[0, \frac{\pi^2}{4}]$, $f(0) = 0$, $f''(u) = -\frac{1}{16}e^{-u/4} < 0$ (strictly concave), and $f(\frac{\pi^2}{4}) > 0.0491 > 0$ (\texttt{C03}), so $\frac{\sin\phi}{\phi} \ge 1 - \frac{\phi^2}{6} \ge e^{-\phi^2/4}$ on $[0, \frac{\pi}{2}]$. Meanwhile, $1 - \cos\phi \le \frac{\phi^2}{2} - \frac{\phi^4}{24} + \frac{\phi^6}{720}$ yields $\phi^2 - 2(1-\cos\phi) \ge \phi^4(\frac{1}{12} - \frac{\pi^2}{1440}) > \frac{\phi^4}{14}$ on $[0, \frac{\pi}{2}]$ (\texttt{C03}). Completing the square (\texttt{complete\_square\_minorization\_nat}) gives
+  \[
+  \frac{\phi}{\sin\phi}\,e^{-\beta(\phi^2 - 2(1-\cos\phi))} \;\le\; \exp\!\left(\frac{\phi^2}{4} - \frac{\beta\phi^4}{14}\right) \;\le\; \exp\!\left(\frac{7}{32\beta}\right).
+  \]
+  Multiplying by $e^{1/(4\beta)}$ gives $w_\beta^{\SU(2)}(\phi) / p_{1/(2\beta)}^{\SU(2)}(\phi) \ge e^{-(\frac{1}{4} + \frac{7}{32})/\beta} = e^{-\frac{15}{32\beta}}$ for all $\phi \in [0, \frac{\pi}{2}]$ and all $\beta \ge 1$.
+  \item \emph{Outer zone $\phi \in [\frac{\pi}{2}, \pi]$:} Set $\psi := \pi - \phi \in [0, \frac{\pi}{2}]$ so $\sin\phi = \sin\psi \ge \frac{2}{\pi}\psi$. Grouping $(0, -1)$ gives $g_0(\pi - \psi) = e^{-\beta(\pi^2+\psi^2)}[F(\psi) - F(-\psi)]$ where $F(u) := (\pi - u)e^{2\beta\pi u}$. By the Mean Value Theorem, $F(\psi) - F(-\psi) = 2\psi F'(\xi)$ for some $\xi \in (-\psi, \psi)$ with $F'(\xi) \le 2\beta\pi(\pi + \psi) e^{2\beta\pi\psi}$, cancelling $\psi$ identically:
+  \[
+  \frac{g_0(\pi - \psi)}{\sin\psi} \;\le\; 2\beta\pi^2(\pi + \psi)\,e^{-\beta\phi^2} \;\le\; 3\pi^3\beta\,e^{-\beta\phi^2}.
+  \]
+  Applying the same MVT pairing to $(k, -k-1)$ ($k \ge 1$) adds $\le \pi^3\beta e^{-\beta\phi^2}$ for all $\beta \ge 1$, giving $S(\phi)/\sin\phi \le 4\pi^3\beta e^{-\beta\phi^2}$. Since $\phi \mapsto \phi^2 - 2(1-\cos\phi)$ is strictly increasing ($\frac{\dd}{\dd\phi} = 2(\phi - \sin\phi) > 0$), on $[\frac{\pi}{2}, \pi]$ we have $\phi^2 - 2(1-\cos\phi) \ge \frac{\pi^2}{4} - 2 > 0.4674 > 0.467$ (\texttt{C03}). Hence for all $\beta \ge 20$, $e^{1/(4\beta)}\cdot 4\pi^3\beta e^{-0.467\beta} < \frac{1}{4} < 1$ (\texttt{C03}, since $\beta e^{-0.467\beta}$ decreases for $\beta > 2.2$), so the outer zone ratio is strictly $> 4 > e^{-15/(32\beta)}$.
+\end{itemize}
+Combining both zones proves~\eqref{eq:sharp-p0-su2} for all $\beta \ge 20$. At $\beta \ge 50$, \texttt{C03} certifies $e^{-15/(32\beta)} > 0.9906 > \frac{99}{100}$ and $A_0(\SU(2)) = \frac{\pi^2}{(99/100)^2} < 10.0700 < 10.08$, discharging Lean \texttt{su2\_torus\_exponent\_70} and giving $8(2) + \frac{16}{3}A_0 < 69.7067 < 70$ (ideal limit $16 + \frac{16\pi^2}{3} \in (68.637, 68.639)$), proving~\eqref{eq:su2-70} (all $\beta \in \R$ since $-I_2 \in \SU(2)$; for comparison,~\eqref{eq:u1-35} and~\eqref{eq:su2-70} improve the prior open-box constants $217$ and $2645$ of~\cite{Eriksson2026b} by factors $> 6$ and $> 37$, respectively, Lean \texttt{sharpening\_ratios\_over\_c34}).
+
+\textbf{3. Group $\SO(3)$ ($d = 3$, $D = 3$, $\diam(\SO(3), g_{\HS}) = \sqrt{2}\,\pi$, $\beta \ge 0$).}
+Every $U \in \SO(3)$ has rotation angle $\theta \in [0, \pi]$ with $\dist(I, U) = \sqrt{2}\,\theta$, $\Tr(U) = 1 + 2\cos\theta$, Haar density $\frac{2}{\pi}\sin^2(\theta/2)\,\dd\theta$, and $e^{-\beta} Z_{\SO(3)}(\beta) = I_0(2\beta) - I_1(2\beta)$. Substituting $u := 2\sin(\theta/2) \in [0, 2]$ gives $2(1-\cos\theta) = u^2$, $\sin^2(\theta/2) = \frac{u^2}{4}$, and $\dd\theta = \frac{\dd u}{\sqrt{1 - u^2/4}}$; splitting at $u = 1$ with $(1 - u^2/4)^{-1/2} \le 1 + \frac{u^2}{4}$ on $[0, 1]$ and $\frac{2}{\pi}\int_1^2 \frac{u^2}{4}(1 - u^2/4)^{-1/2}\,\dd u \le \frac{2}{\pi}\cdot\frac{2\pi}{3} = \frac{4}{3}$ yields the exact all-$\beta > 0$ bound
+\begin{equation}\label{eq:bessel-so3-upper}
+e^{-2\beta}\big(I_0(2\beta) - I_1(2\beta)\big) \;\le\; \frac{1}{8\sqrt{\pi}\,\beta^{3/2}}\!\left(1 + \frac{3}{8\beta}\right) + \frac{4}{3}\,e^{-\beta} \qquad (\forall \beta > 0).
+\end{equation}
+Because $\Ric_{\SO(3), g_{\HS}} = \frac{1}{4}g_{\HS}$ and the Casimir of integer spin $j$ is $\frac{1}{2}j(j+1)$, the double cover $\SU(2) \to \SO(3)$ ($\phi = \theta/2 \in [0, \frac{\pi}{2}]$) gives the exact heat kernel
+\begin{equation}\label{eq:so3-hk-cover}
+p_{t}^{\SO(3)}(\theta) \;=\; \frac{1}{2}\Big(p_{t/4}^{\SU(2)}\big(\tfrac{\theta}{2}\big) + p_{t/4}^{\SU(2)}\big(\pi - \tfrac{\theta}{2}\big)\Big).
+\end{equation}
+At $t_0 = \frac{1}{2\beta}$, $t_0/4 = \frac{1}{8\beta}$, so by~\eqref{eq:su2-poisson} (with $\beta$ replaced by $4\beta$) the prefactor of $\frac{1}{2}p_{1/(8\beta)}^{\SU(2)}$ is $e^{\frac{1}{16\beta}}\,\frac{1}{2}\cdot 2\sqrt{\pi}\,(4\beta)^{3/2} = e^{\frac{1}{16\beta}}\,(8\sqrt{\pi}\,\beta^{3/2})$, matching the leading coefficient of~\eqref{eq:bessel-so3-upper} identically. Now bound both terms in~\eqref{eq:so3-hk-cover} on $\phi = \theta/2 \in [0, \frac{\pi}{2}]$:
+\begin{itemize}[nosep]
+  \item \emph{Antipodal term $p_{1/(8\beta)}^{\SU(2)}(\pi - \phi)$:} Since $\pi - \phi \in [\frac{\pi}{2}, \pi]$, the $\SU(2)$ outer-zone MVT bound at $4\beta$ yields $S_{4\beta}(\pi - \phi)/\sin(\pi - \phi) \le 16\pi^3\beta\,e^{-4\beta(\pi-\phi)^2} \le 16\pi^3\beta\,e^{-\beta\pi^2}$. Relative to $e^{-2\beta(1-\cos\theta)} \ge e^{-4\beta}$, this contributes at most $16\pi^3\beta\,e^{-(\pi^2 - 4)\beta} \le 16\pi^3\beta\,e^{-5.86\beta}$ (\texttt{C03}: $\pi^2 - 4 > 5.86$).
+  \item \emph{Primary term $p_{1/(8\beta)}^{\SU(2)}(\phi)$ on $\theta \in [0, \frac{\pi}{2}]$ ($\phi \in [0, \frac{\pi}{4}]$):} By the exact symmetric $(k, -k)$ pairing at $4\beta$, all $k \neq 0$ pairs are $\le 0$, leaving $\frac{\phi}{\sin\phi} e^{-4\beta\phi^2} = \frac{\theta/2}{\sin(\theta/2)} e^{-\beta\theta^2}$. Using $\frac{\phi}{\sin\phi} \le e^{\phi^2/4} = e^{\theta^2/16}$ and $\theta^2 - 2(1-\cos\theta) \ge \frac{\theta^4}{14}$ on $[0, \frac{\pi}{2}]$ gives $\frac{\phi}{\sin\phi} e^{-\beta(\theta^2 - 2(1-\cos\theta))} \le \exp(\frac{\theta^2}{16} - \frac{\beta\theta^4}{14}) \le e^{\frac{7}{512\beta}}$, so together with $e^{\frac{1}{16\beta}}$ the primary ratio is bounded above by $e^{\frac{39}{512\beta}}$.
+  \item \emph{Primary term on $\theta \in [\frac{\pi}{2}, \pi]$ ($\phi \in [\frac{\pi}{4}, \frac{\pi}{2}]$):} Again all $k \neq 0$ pairs are $\le 0$, $\frac{\phi}{\sin\phi} \le \frac{\pi}{2}$, and $\theta^2 - 2(1-\cos\theta) \ge \frac{\pi^2}{4} - 2 > 0.467$, so the primary ratio is bounded above by $e^{\frac{1}{16\beta}}\cdot \frac{\pi}{2} e^{-0.467\beta}$. For all $\beta \ge 10$, \texttt{C03} verifies this mid-zone ratio (including the antipodal term and~\eqref{eq:bessel-so3-upper}) gives $w_\beta^{\SO(3)} / p_{1/(2\beta)}^{\SO(3)} > 60 > 1$.
+\end{itemize}
+Combining these bounds proves~\eqref{eq:sharp-p0-so3} for all $\beta \ge 10$. Since $\beta^{3/2}e^{-\beta}$ and $\beta e^{-5.86\beta}$ are strictly decreasing for $\beta \ge 10$, \texttt{C03} verifies analytically that $p_0^{\SO(3)}(\beta) > 0.9321 > \frac{2}{3}$ for all $\beta \ge 10$ and $> 0.9910 > \frac{99}{100}$ for all $\beta \ge 50$. Hence $A_0(\SO(3)) = \frac{\pi^2}{(99/100)^2} < 10.0700 < 10.08$ (\texttt{C03}), discharging Lean \texttt{so3\_torus\_exponent\_78} and giving $8(3) + \frac{16}{3}A_0 < 77.7067 < 78$ (ideal limit $24 + \frac{16\pi^2}{3} \in (76.637, 76.639)$), proving~\eqref{eq:so3-78}.
+\end{proof}
+
+\section{Proof of \texorpdfstring{\Cref{thm:freezing-lower}}{Theorem 1.3} and \texorpdfstring{\Cref{cor:theta-laws}}{Corollary 1.4}: Punctured-Torus Marginals and Wilson Topological Freezing}\label{sec:freezing}
+
+\subsection{Exact Punctured-Torus Plaquette Marginal and Double-Cover Parity}\label{subsec:punctured}
+
+\begin{proof}[Proof of~\eqref{eq:punctured-marginal}]
+Fix any plaquette $q_0 \in P(\T_L^2)$ ($L \ge 2$) with boundary holonomy $W_{q_0} = U$. Removing $q_0$ leaves a cellular punctured torus $\Sigma_{1,1}$ tiled by the remaining $A - 1 = L^2 - 1$ plaquettes with single boundary loop $\partial q_0$. Choosing a spanning tree of the dual graph of $\Sigma_{1,1}$ (which is connected) and sequentially gluing all $A - 1$ plaquettes across dual-tree edges via the two-plaquette convolution identity reduces the integral over all interior edges of $\Sigma_{1,1}$ to a single $(A-1)$-plaquette fundamental polygon with boundary holonomy $U^{-1} A_1 B_1 A_1^{-1} B_1^{-1}$ ($A_1, B_1 \in G$ the two torus cycle holonomies), yielding unnormalized weight $\int_{G^2} w_\beta^{*(A-1)}(U^{-1} A_1 B_1 A_1^{-1} B_1^{-1})\,\dd A_1\,\dd B_1$. Expanding $w_\beta^{*(A-1)}(V) = \sum_{\lambda \in \widehat{G}} (\dim V_\lambda)\,\hat{w}_\beta(\lambda)^{A-1}\,\chi_\lambda(V)$ (uniformly convergent for smooth $w_\beta$) and integrating term-by-term:
+\begin{enumerate}[label=\textup{(\arabic*)},nosep]
+  \item By Schur's lemma, $\int_G \pi_\lambda(A_1) \pi_\lambda(B_1) \pi_\lambda(A_1)^{-1}\,\dd A_1 = \frac{\chi_\lambda(B_1)}{\dim V_\lambda} I_{V_\lambda}$, so integrating over $A_1$ gives $\frac{\chi_\lambda(B_1)}{\dim V_\lambda} \chi_\lambda(U^{-1} B_1^{-1})$.
+  \item By Peter--Weyl character orthogonality, $\int_G \chi_\lambda(B_1)\chi_\lambda(U^{-1} B_1^{-1})\,\dd B_1 = \frac{\chi_\lambda(U^{-1})}{\dim V_\lambda}$.
+\end{enumerate}
+Multiplying by $(\dim V_\lambda)\,\hat{w}_\beta(\lambda)^{A-1}$ and using $w_\beta(U^{-1}) = w_\beta(U)$ (so $\hat{w}_\beta(\lambda^*) = \hat{w}_\beta(\lambda)$ and $\chi_\lambda(U^{-1}) = \chi_{\lambda^*}(U)$) gives $\rho_q(U) = \frac{w_\beta(U)}{Z_{\T_L^2, G}(\beta)} \sum_{\lambda \in \widehat{G}} \frac{\chi_\lambda(U)}{\dim V_\lambda}\,\hat{w}_\beta(\lambda)^{A-1}$. Integrating over $U \in G$ yields $Z_{\T_L^2, G}(\beta) = \sum_{\lambda \in \widehat{G}} \hat{w}_\beta(\lambda)^{A}$ (genus-$1$ Euler exponent $2 - 2g = 0$; \texttt{torus\_euler\_zero}).
+\end{proof}
+
+\begin{lemma}[Exact Double-Cover Parity Expectations for $\U(1)$ and $\SO(3)$]\label{lem:parity-expect}
+Let $A := L^2$ ($L \ge 2$) and $\beta > 0$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+  \item \textup{(Wilson $\U(1)$)} Away from the cut locus $\mathcal{C}_{\U(1)} := \{\exists q : W_q = -1\}$, let $\theta_q \in (-\pi, \pi)$ be the principal argument of $W_q$ and $Q(U) := \frac{1}{2\pi}\sum_{q \in P(\T_L^2)} \theta_q \in \Z$ be the integer topological charge. Then $(-1)^{Q(U)} = \prod_q e^{i\theta_q/2}$ a.e., and
+  \begin{equation}\label{eq:u1-parity}
+  \E_{\mu_{\T_L^2, \U(1), \beta}}\!\big[(-1)^{Q(U)}\big] \;=\; \frac{\displaystyle\sum_{n \in \Z + \frac{1}{2}} \hat{g}_\beta(n)^A}{\displaystyle\sum_{n \in \Z} \hat{w}_\beta(n)^A}, \qquad \hat{g}_\beta(n) \;:=\; \frac{1}{\pi I_0(\beta)}\int_0^\pi \cos(n\theta)\,e^{\beta\cos\theta}\,\dd\theta.
+  \end{equation}
+  \item \textup{(Wilson $\SO(3)$)} Lifting any $U \in \SO(3)^{|E|}$ to $\tilde{U} \in \SU(2)^{|E|}$, define the Stiefel--Whitney parity
+  \[
+  w_2(U) \;:=\; \prod_{q \in P(\T_L^2)} \mathrm{sgn}\big(\Tr_{\SU(2)} W_q(\tilde{U})\big) \;\in\; \{\pm 1\},
+  \]
+  which is well-defined away from $\mathcal{C}_{\SO(3)} := \{\exists q : \theta_q = \pi\}$ and independent of the lift (flipping $\tilde{U}_e \mapsto -\tilde{U}_e$ flips two adjacent plaquettes). Moreover,
+  \begin{align}\label{eq:so3-parity}
+  \E_{\mu_{\T_L^2, \SO(3), \beta}}\!\big[w_2(U)\big] &\;=\; \frac{\displaystyle\sum_{m=0}^{\infty} \hat{f}_\beta\big(m + \tfrac{1}{2}\big)^A}{\displaystyle\sum_{j=0}^{\infty} \hat{w}_\beta^{\SO(3)}(j)^A}, \\
+  \hat{f}_\beta\big(m + \tfrac{1}{2}\big) &\;:=\; \frac{\frac{2}{\pi}\int_0^\pi \sin((m+1)\theta)\sin(\frac{\theta}{2}) e^{2\beta\cos\theta}\,\dd\theta}{(2m + 2)\,(I_0(2\beta) - I_1(2\beta))}. \nonumber
+  \end{align}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $\U(1)$, define the $2\pi$-periodic (piecewise smooth) function $G(\theta) := e^{i\theta/2}\,w_\beta(\theta)$ for $\theta \in (-\pi, \pi)$ (so $\prod_q G(\theta_q) = (-1)^{Q(U)}\prod_q w_\beta(\theta_q)$ a.e.\ on $\T_L^2$). Its abelian Fourier coefficients on $\U(1) = \R/2\pi\Z$ at integer modes $k \in \Z$ are
+\[
+\widehat{G}(k) \;=\; \frac{1}{2\pi}\int_{-\pi}^{\pi} e^{-ik\theta} e^{i\theta/2} w_\beta(\theta)\,\dd\theta \;=\; \frac{1}{\pi I_0(\beta)}\int_0^\pi \cos\!\big((k - \tfrac{1}{2})\theta\big)\,e^{\beta\cos\theta}\,\dd\theta \;=\; \hat{g}_\beta\big(k - \tfrac{1}{2}\big),
+\]
+where the odd imaginary part vanishes because $w_\beta(-\theta) = w_\beta(\theta)$. Applying the genus-$1$ Migdal trace identity $\int_{\U(1)^{|E|}} \prod_q G(W_q)\,\dd U = \sum_{k \in \Z} \widehat{G}(k)^A$ (proved identically to~\eqref{eq:punctured-marginal}) to the numerator and $\sum_{n \in \Z}\hat{w}_\beta(n)^A$ to the denominator immediately proves~\eqref{eq:u1-parity}.
+
+For $\SO(3)$, lift $\SO(3)$ to its double cover $\SU(2) \to \SO(3)$, where the Haar measure on $\SO(3)^{|E|}$ pushes forward from $\SU(2)^{|E|}$ and the Wilson density $w_\beta^{\mathrm{adj}}(V) := w_\beta^{\SO(3)}(\pi(V))$ is even under $V \mapsto -V$. Then $\tilde{f}_\beta(V) := \mathrm{sgn}(\Tr_{\SU(2)} V)\,w_\beta^{\mathrm{adj}}(V)$ is an odd class function on $\SU(2)$, so its Peter--Weyl expansion contains only half-integer spins $s = m + \frac{1}{2}$ ($m \ge 0$, $\dim = 2m+2$, $\chi_s(\phi) = \sin((2m+2)\phi)/\sin\phi$); changing variables $\theta = 2\phi \in [0, \pi]$ gives the exact coefficient $\hat{f}_\beta(m+\frac{1}{2})$. Applying the genus-$1$ Migdal trace identity on $\SU(2)^{|E|}$ to both numerator and denominator proves~\eqref{eq:so3-parity}.
+\end{proof}
+
+\subsection{Nonnegativity Heat-Kernel Decay and Smooth Cut-Locus Test Function}\label{subsec:freeze-proof}
+
+\begin{proof}[Proof of \Cref{thm:freezing-lower} and \Cref{cor:theta-laws}]
+Fix $\beta \ge \beta_* \ge 10$ and set $L := L_\beta = \lceil 6\sqrt{\beta} \rceil$ (so $A = L^2 \ge 36\beta$) and $\delta := \beta^{-1/2}$. Choose a smooth cutoff $\psi_\delta : [0, \pi] \to [0, 1]$ with $\psi_\delta(\theta) = 1$ for $\theta \le \pi - \delta$, $\psi_\delta(\theta) = 0$ for $\theta \ge \pi - \delta/2$, and $|\psi_\delta'(\theta)| \le \frac{3}{\delta}$. Define the $C^\infty$ test function
+\begin{equation}\label{eq:test-fn}
+F(U) \;:=\; \sigma_{\mathrm{top}}(U)\,\prod_{q \in P(\T_L^2)} \psi_\delta(\theta_q(U)),
+\end{equation}
+where $\sigma_{\mathrm{top}} = (-1)^Q$ (with $\theta_q = |\arg W_q|$) for $\U(1)$, and $\sigma_{\mathrm{top}} = w_2$ (with $\theta_q = \arccos(\frac{\Tr W_q - 1}{2})$) for $\SO(3)$. Away from $\mathcal{C}_G$, $\sigma_{\mathrm{top}}$ is locally constant ($\nabla \sigma_{\mathrm{top}} = 0$), and $F$ vanishes identically in a neighborhood of $\mathcal{C}_G$, so $F \in C^\infty(G^{|E|})$. Since every edge $e \in E(\T_L^2)$ belongs to $2$ plaquettes and every plaquette has $4$ edges (\texttt{torus\_edge\_plaquette\_incidence}), and $\|\nabla_e \theta_q\|_{g_{\HS}} \le 1$ (equal to $1$ on $\U(1)$ and $\le \frac{1}{\sqrt{2}}$ on $\SO(3)$ since $\dist_{g_{\HS}}(I, R(\theta)) = \sqrt{2}\,\theta$ is $1$-Lipschitz), applying $(a+b)^2 \le 2(a^2+b^2)$ (\texttt{two\_term\_sq\_bound}) and $|\psi_\delta'| \le \frac{3}{\delta}$ yields (\texttt{cutoff\_gradient\_factor\_72})
+\begin{equation}\label{eq:grad-F}
+\E_{\mu_{\T_L^2}}\!\big[\|\nabla F\|_{g_{\HS}}^2\big] \;\le\; \frac{72\,A}{\delta^2}\,\Prob_{\rho_q}\!\big(\theta \in [\pi - \delta, \pi]\big) \;=\; 72\,A\,\beta\,\Prob_{\rho_q}\!\big(\theta \in [\pi - \beta^{-1/2}, \pi]\big).
+\end{equation}
+We now bound both $|\E[\sigma_{\mathrm{top}}]|$ and $\Prob_{\rho_q}(\theta \in [\pi - \delta, \pi])$ using the uniform heat-kernel minorizations of \Cref{thm:explicit-exponents}.
+
+\textbf{Case 1: Wilson $\U(1)$ ($\beta \ge 10$, where \eqref{eq:sharp-p0-u1} and \texttt{C02} prove $p_0^{\U(1)}(\beta) > 0.942 > \frac{4}{5}$).}
+Because $w_\beta^{\U(1)}(\theta) \ge \frac{4}{5}\,p_{1/(2\beta)}^{\U(1)}(\theta)$ pointwise and $1 \mp \cos(n\theta) \ge 0$ everywhere, for every $n = m + \frac{1}{2} > 0$,
+\[
+1 \mp \hat{g}_\beta(n) \;\ge\; \frac{4}{5}\int_{-\pi}^{\pi} (1 \mp \cos(n\theta))\,p_{1/(2\beta)}^{\U(1)}(\theta)\,\frac{\dd\theta}{2\pi} \;\ge\; \frac{4}{5}\Big(1 - e^{-n^2/(2\beta)} - 2 e^{-\beta\pi^2/2}\Big),
+\]
+where separating $k = 0$ and $k \neq 0$ in $p_{1/(2\beta)}^{\U(1)}(\theta) = \sqrt{2\pi\beta}\sum_{k\in\Z} e^{-\beta(\theta + 2\pi k)^2/2}$ bounds the difference from the full-line Gaussian transform $\int_\R \cos(nx)\sqrt{\frac{\beta}{2\pi}} e^{-\beta x^2/2}\,\dd x = e^{-n^2/(2\beta)}$ by
+\[
+2\int_{|x| > \pi}\sqrt{\frac{\beta}{2\pi}}\,e^{-\beta x^2/2}\,\dd x \;\le\; \frac{2}{\pi}\sqrt{\frac{2}{\pi\beta}}\,e^{-\beta\pi^2/2} \;\le\; 2 e^{-\beta\pi^2/2} \;<\; 10^{-20} \qquad (\forall \beta \ge 10).
+\]
+Thus:
+\begin{itemize}[nosep]
+  \item For $0 < n \le 2\sqrt{\beta}$ ($n = m + \frac{1}{2}$): $u := n^2/(2\beta) \in (0, 2]$, so $(1 - e^{-u})/u \ge (1 - e^{-2})/2 > 0.432$ (\texttt{C04}), giving $|\hat{g}_\beta(n)| \le 1 - \frac{4}{5}\cdot 0.432\cdot \frac{n^2}{2\beta} + 2e^{-\beta\pi^2/2} \le \exp(-0.172\,n^2/\beta)$ and $|\hat{g}_\beta(n)|^A \le \exp(-6.19\,n^2)$ since $A \ge 36\beta$. Summing over $n \in \Z + \frac{1}{2}$ in this zone gives $< 0.4256 < 0.43$ (\texttt{C04}).
+  \item For $2\sqrt{\beta} < n \le 2\beta$: $u > 2$, so $|\hat{g}_\beta(n)| < 0.32$ (\texttt{C04}). Since $\beta \mapsto 4\beta\cdot(0.32)^{36\beta - 1}$ is strictly decreasing on $[10, \infty)$, this zone contributes $< 40\cdot(0.32)^{359} < 10^{-20}$ (for both $A$ and $A - 1$).
+  \item For $n > 2\beta$: integrating $\int_0^\pi \cos(n\theta)e^{\beta\cos\theta}\,\dd\theta$ by parts once produces the nonzero half-integer boundary term $\frac{(-1)^m e^{-\beta}}{n}$ plus $\frac{\beta}{n}\int_0^\pi \sin(n\theta)\sin\theta\,e^{\beta\cos\theta}\,\dd\theta$, yielding $|\hat{g}_\beta(n)| \le \frac{\beta}{n} + \frac{e^{-\beta}}{\pi n I_0(\beta)} \le \frac{\beta + 1}{n}$, which contributes $\le 2\sum_{n > 2\beta} (\frac{\beta+1}{n})^{A-1} < 10^{-20}$.
+\end{itemize}
+Since the denominator of~\eqref{eq:u1-parity} satisfies $Z_{\T_L^2, \U(1)}(\beta) \ge 1$ (all $\hat{w}_\beta(n) = I_n(\beta)/I_0(\beta) > 0$), we obtain $|\E[(-1)^Q]| \le 0.43 < \frac{1}{2}$. The identical nonnegativity bound applied to integer modes $n \ge 1$ (including Zone~2 and Zone~3 remainders $< 2\cdot 10^{-20}$) yields $Z(A-1)/Z(A) \le 1 + 2\sum_{n \ge 1} \hat{w}_\beta(n)^{A-1} < 1.005 < 1.01$ (\texttt{C04}). Hence~\eqref{eq:punctured-marginal} gives $\rho_q(\theta) \le 1.01\,w_\beta(\theta)$, and on $\theta \in [\pi - \beta^{-1/2}, \pi]$ we have $1 - \cos\theta \ge 2 - \frac{1}{2\beta}$ (\texttt{wilson\_topological\_barriers}), so
+\[
+\Prob_{\rho_q}\!\big(\theta \in [\pi - \beta^{-1/2}, \pi]\big) \;\le\; 1.01 \cdot \frac{\beta^{-1/2}}{\pi} \cdot \frac{e^{\beta(-1 + 1/(2\beta))}}{I_0(\beta)} \;\le\; C_1\,e^{-2\beta}
+\]
+(using $I_0(\beta) \ge c_0 e^\beta \beta^{-1/2}$, cancelling $\beta^{-1/2}$). For $\beta \ge \beta_*$, $p_{\mathrm{cut}} := A\,\Prob_{\rho_q}(\theta \ge \pi - \delta) \le C_1 A e^{-2\beta} < \frac{1}{100}$, so $\Var(F) \ge (1 - p_{\mathrm{cut}}) - (\frac{1}{2} + 2 p_{\mathrm{cut}})^2 > \frac{1}{2}$ (\texttt{variance\_floor\_half\_cleared}). Plugging into~\eqref{eq:grad-F} with $A = O(\beta)$ gives $C_{\mathrm{LS}}^{\mathrm{inv}}(\mu_{\T_L^2, \U(1), \beta}) \ge C_{\mathrm{P}}^{\mathrm{inv}}(\mu_{\T_L^2, \U(1), \beta}) \ge \frac{1/2}{72 A \beta C_1 e^{-2\beta}} \ge c_{\U(1)}\,\beta^{-2}\,e^{2\beta}$, proving~\eqref{eq:u1-freeze}.
+
+\textbf{Case 2: Wilson $\SO(3)$ ($\beta \ge 10$, where \eqref{eq:sharp-p0-so3} and \texttt{C03} prove $p_0^{\SO(3)}(\beta) > 0.932 > \frac{2}{3}$).}
+By~\eqref{eq:sharp-p0-so3}, $w_\beta^{\SO(3)}(\theta) \ge \frac{2}{3}\,p_{1/(2\beta)}^{\SO(3)}(\theta)$ for all $\beta \ge 10$. Write $K_m(\theta) := \frac{\sin((m+1)\theta)}{2(m+1)\sin(\theta/2)} = \frac{\sin((m+1)\theta)}{(m+1)\sin\theta}\cos(\frac{\theta}{2})$, which obeys $|K_m(\theta)| \le 1$ everywhere on $[0, \pi]$ and $K_m(2(\pi - \phi)) = -K_m(2\phi)$. Using~\eqref{eq:so3-hk-cover} ($\theta = 2\phi \in [0, \pi]$, Haar measure $\frac{4}{\pi}\sin^2\phi\,\dd\phi$) and the substitution $\psi = \pi - \phi$ on the antipodal term gives
+\[
+\int_0^{\pi/2} K_m(2\phi)\,p_{1/(2\beta)}^{\SO(3)}(2\phi)\,\frac{4}{\pi}\sin^2\phi\,\dd\phi \;=\; e^{-\frac{(m+1/2)(m+3/2)}{4\beta}} - 2\int_{\pi/2}^{\pi} K_m(2\psi)\,p_{1/(8\beta)}^{\SU(2)}(\psi)\,\frac{2}{\pi}\sin^2\psi\,\dd\psi,
+\]
+where the first term is the exact $\SU(2)$ heat-kernel eigenvalue of $\chi_{m+1/2}^{\SU(2)}/(2m+2)$ at $t_0/4 = \frac{1}{8\beta}$, and by the outer-zone bound on $p_{1/(8\beta)}^{\SU(2)}(\psi)$ from \Cref{sec:explicit} the remainder has magnitude at most $512\,\pi^{7/2}\beta^{5/2} e^{-\beta\pi^2} < 10^{-33}$ for all $\beta \ge 10$ (\texttt{C05}). Since $1 \mp K_m(\theta) \ge 0$, integrating against $w_\beta^{\SO(3)} \ge \frac{2}{3}\,p_{1/(2\beta)}^{\SO(3)}$ yields
+\[
+\big|\hat{f}_\beta(m + \tfrac{1}{2})\big| \;\le\; 1 - \frac{2}{3}\!\left(1 - e^{-\frac{(m+1/2)(m+3/2)}{4\beta}} - 512\,\pi^{7/2}\beta^{5/2} e^{-\beta\pi^2}\right).
+\]
+Using $(m+\frac{1}{2})(m+\frac{3}{2}) = (m+1)^2 - \frac{1}{4} \ge \frac{3}{4}(m+1)^2$:
+\begin{itemize}[nosep]
+  \item For $0 < m + 1 \le 3\sqrt{\beta}$: $u_m := \frac{(m+1)^2 - 1/4}{4\beta} < \frac{9}{4}$ strictly for all $\beta \ge 10$, so $(1 - e^{-u_m})/u_m \ge 0.397$ (\texttt{C05}) and $|\hat{f}_\beta(m+\frac{1}{2})|^A \le \exp(-1.78(m+1)^2)$ at $A \ge 36\beta$, summing to $< 0.1695 < 0.17$ (\texttt{C05}).
+  \item For $3\sqrt{\beta} < m + 1 \le 2\beta$: $u_m \ge \frac{9}{4} - \frac{1}{16\beta} \ge \frac{9}{4} - \frac{1}{160} > 2.24 > 2.2$, so $|\hat{f}_\beta(m+\frac{1}{2})| < 0.41$ (\texttt{C05}). Since $2\beta(0.41)^{36\beta - 1}$ decreases on $[10, \infty)$, this zone contributes $< 20\cdot(0.41)^{359} < 10^{-20}$.
+  \item For $m + 1 > 2\beta$: $|K_m(\theta)| \le \frac{1}{2(m+1)\sin(\theta/2)}$ gives $|\hat{f}_\beta(m+\frac{1}{2})| \le \frac{1}{m+1}\frac{\frac{1}{\pi}\int_0^\pi \sin(\theta/2)\,e^{-2\beta(1-\cos\theta)}\,\dd\theta}{e^{-2\beta}(I_0(2\beta) - I_1(2\beta))}$. Splitting the numerator at $\theta = \frac{\pi}{2}$ (using $\cos(\theta/2) \ge \frac{1}{\sqrt{2}}$ on $[0, \frac{\pi}{2}]$ with $x = 1 - \cos\theta$ and $1 - \cos\theta \ge 1$ on $[\frac{\pi}{2}, \pi]$) gives $\le \frac{1}{2\sqrt{2}\pi\beta} + \frac{1}{2}e^{-2\beta} < \frac{0.114}{\beta}$ for all $\beta \ge 10$; restricting the denominator integral to $[0, 1]$ with $\sin(\theta/2) \ge \frac{23}{48}\theta$ and $1 - \cos\theta \le \frac{\theta^2}{2}$ gives $e^{-2\beta}(I_0(2\beta) - I_1(2\beta)) \ge \frac{529}{1152\pi\beta^{3/2}}(\frac{\sqrt{\pi}}{4} - 2e^{-10}) > \frac{0.0645}{\beta^{3/2}}$ (\texttt{C05}). Hence $|\hat{f}_\beta(m+\frac{1}{2})| \le \frac{2\sqrt{\beta}}{m+1} < \frac{1}{\sqrt{\beta}} \le \frac{1}{\sqrt{10}}$, and summing over $m + 1 > 2\beta$ for $A - 1 \ge 359$ contributes $\le 10^{-179}\cdot \frac{1}{\sqrt{\beta}} < 10^{-20}$.
+\end{itemize}
+Since all $\hat{w}_\beta^{\SO(3)}(j) = \frac{I_j(2\beta) - I_{j+1}(2\beta)}{(2j+1)(I_0(2\beta) - I_1(2\beta))} > 0$ (by Soni's inequality $I_j > I_{j+1}$~\cite{Soni1965}), $Z_{\T_L^2, \SO(3)}(\beta) \ge 1$ and hence $|\E[w_2]| \le 0.17 < \frac{1}{2}$. The identical bound on integer spins $j \ge 1$ (including Zone~2/3 remainders $< 2\cdot 10^{-20}$) yields $Z(A-1)/Z(A) < 1.029 < 1.04$ (\texttt{C05}), so~\eqref{eq:punctured-marginal} gives $\rho_q(\theta) \le 1.04\,w_\beta^{\SO(3)}(\theta)$. On $\theta \in [\pi - \beta^{-1/2}, \pi]$, $2(1-\cos\theta) \ge 4 - \beta^{-1}$ (\texttt{wilson\_topological\_barriers}), and $e^{-2\beta}(I_0(2\beta) - I_1(2\beta)) \ge c_0 \beta^{-3/2}$, giving
+\[
+\Prob_{\rho_q}\!\big(\theta \in [\pi - \beta^{-1/2}, \pi]\big) \;\le\; 1.04 \cdot \frac{2}{\pi}\beta^{-1/2} \cdot C_2 \beta^{3/2} e^{-4\beta} \;=\; C_3\,\beta\,e^{-4\beta}.
+\]
+Again $p_{\mathrm{cut}} = A\,\Prob_{\rho_q} < \frac{1}{100}$ for $\beta \ge \beta_*$, so $\Var(F) > \frac{1}{2}$ (\texttt{variance\_floor\_half\_cleared}) and~\eqref{eq:grad-F} gives $C_{\mathrm{LS}}^{\mathrm{inv}}(\mu_{\T_L^2, \SO(3), \beta}) \ge C_{\mathrm{P}}^{\mathrm{inv}}(\mu_{\T_L^2, \SO(3), \beta}) \ge \frac{1/2}{72 A \beta \cdot C_3 \beta e^{-4\beta}} \ge c_{\SO(3)}\,\beta^{-3}\,e^{4\beta}$, proving~\eqref{eq:so3-freeze}.
+
+Finally, for \Cref{cor:theta-laws}: on the open box $\Lambda_L$, axial gauge identifies the joint law of the $L^2$ plaquette holonomies $(W_q)_{q \in P(\Lambda_L)}$ with the product measure $(w_\beta^{\U(1)})^{\otimes L^2}$. We bound both $C_{\mathrm{P}}(w_\beta^{\U(1)})$ and $C_{\mathrm{LS}}(w_\beta^{\U(1)})$ explicitly for all $\beta \ge 1$ by embedding $C^1(\U(1)) \subset C^1([-\pi, \pi])$ and applying the 1D Muckenhoupt~\cite{Muckenhoupt1972,BakryGentilLedoux2014} and Bobkov--G\"otze / Barthe--Roberto~\cite{BobkovGotze1999,BartheRoberto2003,BakryGentilLedoux2014} criteria to the symmetric probability measure $\dd\nu(\theta) = \rho(\theta)\,\dd\theta := \frac{e^{\beta\cos\theta}}{2\pi I_0(\beta)}\,\dd\theta$ (median $0$):
+\[
+C_{\mathrm{P}}\big(w_\beta^{\U(1)}\big) \;\le\; 4\sup_{r \in (0, \pi)} P(r), \qquad C_{\mathrm{LS}}\big(w_\beta^{\U(1)}\big) \;\le\; C_{\mathrm{BR}}\sup_{r \in (0, \pi)} P(r)\log\frac{1}{\nu([r, \pi])},
+\]
+where the normalization factors cancel identically in
+\[
+P(r) \;:=\; \nu([r, \pi])\int_0^r \frac{\dd\theta}{\rho(\theta)} \;=\; \left(\int_r^\pi e^{\beta\cos\theta}\,\dd\theta\right)\!\left(\int_0^r e^{-\beta\cos\theta}\,\dd\theta\right).
+\]
+Substituting $\theta = \pi - u$ in both integrals yields the exact symmetry $P(\pi - s) \equiv P(s)$ for all $s \in (0, \pi)$. For $r \in (0, \frac{\pi}{2}]$: on $\theta \in [0, r]$ we have $\cos\theta - \cos r \ge \frac{2}{\pi^2}(r^2 - \theta^2) \ge \frac{2}{\pi^2} r(r-\theta)$, giving $\int_0^r e^{-\beta(\cos\theta - \cos r)}\,\dd\theta \le \min(r, \frac{\pi^2}{2\beta r})$; on $\theta \in [r, \pi]$ we have both $\cos r - \cos\theta \ge \frac{4}{\pi^2} r(\theta - r)$ (via $\sin t \ge \frac{2}{\pi} r$ on $[r, \frac{\pi}{2}]$ and $\cos r - \cos\theta = \sin(\frac{\pi}{2}-r) + \sin(\theta - \frac{\pi}{2}) \ge \frac{2}{\pi}(\theta - r)$ on $[\frac{\pi}{2}, \pi]$) and $\cos r - \cos\theta = 2\sin\frac{\theta+r}{2}\sin\frac{\theta-r}{2} \ge \frac{1}{\pi^2}(\theta - r)^2$ (since $\frac{\theta+r}{2} \le \frac{3\pi}{4}$), giving $\int_r^\pi e^{-\beta(\cos r - \cos\theta)}\,\dd\theta \le \min(\frac{\pi^2}{4\beta r}, \frac{\pi^{3/2}}{2\sqrt{\beta}})$. Multiplying shows $P(r) \le r\cdot\frac{\pi^{3/2}}{2\sqrt{\beta}} \le \frac{\pi^{3/2}}{2\beta} < \frac{\pi^4}{8\beta}$ for $r \le \beta^{-1/2}$ and $P(r) \le \frac{\pi^4}{8\beta^2 r^2} \le \frac{\pi^4}{8\beta}$ for $r \in (\beta^{-1/2}, \frac{\pi}{2}]$. By $P(\pi - s) = P(s)$, we obtain $C_{\mathrm{P}}(w_\beta^{\U(1)}) \le 4\cdot\frac{\pi^4}{8\beta} = \frac{\pi^4}{2\beta}$ for all $\beta \ge 1$. Moreover, since $\nu([r, \pi]) \ge \frac{\pi - r}{2\pi} e^{-2\beta}$ (using $\cos\theta \ge -1$ and $I_0(\beta) \le e^\beta$), we have $\log\frac{1}{\nu([r,\pi])} \le 2\beta + \log\frac{2\pi}{\pi - r}$: on $r \in (0, \pi - \beta^{-1/2}]$ this is at most $4\beta$ (since $2\pi\sqrt{\beta} \le e^{2\beta}$ for $\beta \ge 1$), giving $P(r)\log\frac{1}{\nu([r,\pi])} \le \frac{\pi^4}{2}$; on $r = \pi - s \in (\pi - \beta^{-1/2}, \pi)$, $P(\pi - s) = P(s) \le \frac{\pi^{3/2} s}{2\sqrt{\beta}}$ gives $P(\pi - s)\log\frac{1}{\nu([\pi - s,\pi])} \le \pi^{3/2} + \frac{\pi^{3/2}}{2}\sup_{s\in(0,1]} s\log\frac{2\pi}{s} = \pi^{3/2}(1 + \frac{1}{2}\log(2\pi)) < \frac{\pi^4}{2}$. Thus $C_{\mathrm{LS}}(w_\beta^{\U(1)}) \le C_1 := \frac{\pi^4}{2} C_{\mathrm{BR}}$ uniformly for all $\beta \ge 1$ (which is sharp in $\beta$: a smooth cutoff bump supported in a $\beta^{-1/2}$-neighborhood of the unstable antipode $\theta = \pi$ has both entropy and Dirichlet energy $\asymp \beta e^{-2\beta}$, forcing $C_{\mathrm{LS}}(w_\beta^{\U(1)}) = \Theta(1)$).
+
+Now, for any smooth gauge-invariant function $f(U) = F((W_q(U))_{q \in P(\Lambda_L)})$ with $F \in C^\infty(\U(1)^{L^2})$, let $v_q := \partial_{\theta_q} F$ (for Poincar\'e) or $v_q := \partial_{\theta_q}\sqrt{F}$ (for LSI, when $F > 0$), where $\partial_{\theta_q}$ denotes the angular derivative on $\U(1)$. The edge gradient norm $\sum_{e \in E(\Lambda_L)} |\sum_{q \ni e} \sigma_{e,q} v_q|^2$ equals the exact discrete Dirichlet energy of $v$ on the $L\times L$ dual grid $P(\Lambda_L)$ with zero Dirichlet boundary condition outside $\Lambda_L$ (since boundary edges of $\partial\Lambda_L$ belong to a single plaquette). Its lowest eigenvalue is $8\sin^2(\frac{\pi}{2(L+1)}) \ge \frac{8}{(L+1)^2}$, so $\|\nabla_U F\|_{g_{\HS}}^2 \ge \frac{8}{(L+1)^2}\|\nabla_\theta F\|_{\ell^2(P)}^2$ (and identically for $\sqrt{F}$). Tensorizing the single-plaquette bounds over $(w_\beta^{\U(1)})^{\otimes L^2}$ immediately yields~\eqref{eq:open-inv-bounds}. Evaluating at $L = L_\beta = \lceil 6\sqrt{\beta}\rceil$ gives $C_{\mathrm{P}}^{\mathrm{inv}}(\mu_{\Lambda_{L_\beta}, \U(1), \beta}) = O(1)$ and $C_{\mathrm{LS}}^{\mathrm{inv}}(\mu_{\Lambda_{L_\beta}, \U(1), \beta}) = O(\beta)$, establishing the unconditional exponential gauge-invariant separation against~\eqref{eq:u1-freeze} for both Poincar\'e and log-Sobolev constants.
+\end{proof}
+
+\section{Formal Verification Boundary and Open Problems}\label{sec:verification}
+
+\subsection{Exact Scope of Machine Verification}\label{subsec:scope}
+
+All verification artifacts are archived under the MIT license in the companion repository \url{https://github.com/lluiseriksson/ym2d-torus-linear-lsi}. To separate machine-checked discrete algebra, outward-rounded interval enclosures, and classical analysis:
+\begin{itemize}[nosep]
+  \item \textbf{Standalone pure-\texttt{Init} Lean~4.36.0} (\texttt{YM2DTorus\allowbreak LinearLSI.lean}): 31 public theorems compiled under \texttt{-Dwarning\allowbreak AsError=true} (\texttt{leanprover/\allowbreak lean4:\allowbreak v4.36.0}) with zero external imports, audited via \texttt{AuditAxioms.lean} (\texttt{lean/\allowbreak audit\_\allowbreak axioms\_\allowbreak output.txt}) with zero \texttt{sorryAx}, zero \texttt{Classical.\allowbreak choice}, and zero \texttt{Lean.of\allowbreak ReduceBool}. These consist of (a)~universal \texttt{Nat} theorems covering the power-of-two Frobenius partition, $2\times 2$ torus anchor, exact telescoping identity \texttt{anchor\_\allowbreak telescoping\_\allowbreak exact}, Paley--Zygmund binomial-mixture clearance, complete-the-square algebra, Pinsker--Young \texttt{Nat} shadow, and cutoff/incidence identities; and (b)~three cleared-denominator integer checks (\texttt{u1\_\allowbreak torus\_\allowbreak exponent\_35}, \texttt{su2\_\allowbreak torus\_\allowbreak exponent\_70}, \texttt{so3\_\allowbreak torus\_\allowbreak exponent\_78}) whose bracket hypotheses (\texttt{A0\_hi}) are free \texttt{Nat} parameters not discharged in Lean. Lean certifies \emph{no} real-number or transcendental inequality.
+  \item \textbf{50-digit interval and exact-rational verifier} (\texttt{verify\_\allowbreak zero\_\allowbreak float.py}): 622 total checks (\texttt{PASS\_\allowbreak INTERVAL\_\allowbreak AND\_\allowbreak EXACT\_Q}, \texttt{mpmath 1.3.0}, \texttt{7/7 pytest -v -W error}, \texttt{AST\_\allowbreak AUDIT = (0,0,0)} enforcing zero Python \texttt{float()} calls, zero float literals, and zero \texttt{math} references), archived with plain-scalar endpoints and SHA-256 digests of all four source/audit files in \texttt{certificates/\allowbreak report.json}. Specifically: \textbf{43 analytic all-$\beta$ load-bearing 50-digit outward-rounded \texttt{mpmath.\allowbreak iv} checks} plus \textbf{12 diagnostic/ideal-limit interval checks} (55 interval checks total) across \texttt{C02} (10 checks: $\U(1)$ wrap-around gap, analytic all-$\beta$ floors $p_0^{\U(1)}(\beta) > 0.942$ for $\beta \ge 10$ and $> \frac{99}{100}$ for $\beta \ge 100$, $A_0 < 5.04$, leading exponent $< 35$), \texttt{C03} (21 checks: concavity endpoint, $\frac{1}{14}$ Taylor floor, outer and antipodal gaps, analytic all-$\beta$ floors for $\SU(2)$ and $\SO(3)$, $\SU(2) < 70$, $\SO(3) < 78$, discharging all 3 Lean Section~4 brackets one-to-one), \texttt{C04} (12 checks: $\U(1)$ parity ceiling $< 0.43 < \frac{1}{2}$ with explicit wrapped-Gaussian tail margin, and all-$\beta$ punctured-torus ratio $< 1.01$ at $L = \lceil 6\sqrt{\beta}\rceil$, plus 3 illustrative point evaluations), and \texttt{C05} (12 checks: $\SO(3)$ Stiefel--Whitney parity ceiling $< 0.17 < \frac{1}{2}$, antipodal remainder $< 10^{-33}$, Zone-3 ratio $< 2$, and all-$\beta$ ratio $< 1.04$, plus 3 illustrative point evaluations); plus \texttt{C01} (535 exact \texttt{int}/\allowbreak\texttt{Fraction} checks of partitions, telescoping, and Paley--Zygmund) and \texttt{C06} (32 checks; 1 without audit log, giving 591 checks if absent).
+  \item \textbf{Classical analytic proofs (Sections~\ref{sec:torus-rg}--\ref{sec:freezing}):} All continuous Lie-theoretic, probabilistic, and functional-analytic arguments are proved in full in this paper modulo cited classical results (Li--Yau~\cite{LiYau1986}, Bakry--\'Emery~\cite{BakryEmery1985}, Rothaus~\cite{Rothaus1981}, Holley--Stroock~\cite{HolleyStroock1987}, Zegarlinski~\cite{Zegarlinski1996}, Otto--Villani / Bobkov--Gentil--Ledoux~\cite{OttoVillani2000,BobkovGentilLedoux2001}, Otto--Reznikoff~\cite{OttoReznikoff2007}, Muckenhoupt~\cite{Muckenhoupt1972}, Bobkov--G\"otze / Barthe--Roberto~\cite{BobkovGotze1999,BartheRoberto2003,BakryGentilLedoux2014}, and Soni~\cite{Soni1965}).
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of verified bounds and machine verification (43 analytic all-$\beta$ load-bearing + 12 diagnostic/limit 50-digit \texttt{mpmath.iv} checks; 622 total checks including exact \texttt{Fraction} and 31-theorem Lean axiom audit).}
+\label{tab:summary}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Group / Regime & Torus $\T_L^2$ Upper Exp. & Torus $\T_L^2$ Lower Exp. & Verification \\
+\midrule
+General $G \subset \U(d)$ ($\beta \ge 0$) & $(8d + \frac{16}{3}A_0(G))\beta$ & --- & Lean (comb.) + C01 \\
+$\U(1)$ ($\beta \in \R$) & $35|\beta|$ (ideal $34.32|\beta|$) & $2\beta$ ($\beta \ge \beta_*$, $L = \lceil 6\sqrt{\beta}\rceil$) & C02, C04 (iv); Lean clr.-den. \\
+$\SU(2)$ ($\beta \in \R$) & $70|\beta|$ (ideal $68.64|\beta|$) & Open ($\pi_1(\SU(2)) = 0$) & C03 (iv); Lean clr.-den. \\
+$\SO(3)$ ($\beta \ge 0$) & $78\beta$ (ideal $76.64\beta$) & $4\beta$ ($\beta \ge \beta_*$, $L = \lceil 6\sqrt{\beta}\rceil$) & C03, C05 (iv); Lean clr.-den. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Open Problems}\label{subsec:open}
+
+\begin{enumerate}[label=\textbf{Open Problem \arabic*.},leftmargin=*,nosep]
+  \item \textbf{Simply connected groups on $\T_L^2$ ($\SU(2)$ and $\SU(3)$ at $\beta > 0$):} Because $\pi_1(\SU(N)) = 0$ and the Wilson action on $\SU(2)$ (and $\SU(3)$ at $\beta > 0$) has no secondary local maxima, determining whether $C_{\mathrm{LS}}(\mu_{\T_L^2, \SU(2), \beta})$ grows only polynomially in $\beta$ (rather than exponentially) on periodic tori remains open.
+  \item \textbf{Exact sharp coefficient in $\lim_{\beta\to\infty} \beta^{-1} \log \sup_{L \ge 1} C_{\mathrm{LS}}(\mu_{\T_L^2, G, \beta})$:} Narrowing the gap between the proved lower and upper linear coefficients ($[2, 35]$ for $\U(1)$ and $[4, 78]$ for $\SO(3)$), and determining whether the conjectural instanton-tunneling barrier coefficients $2$ and $4$ are asymptotically exact, remains open.
+  \item \textbf{Higher-dimensional lattice Yang--Mills ($d \ge 3$):} Extending multiscale dyadic RG beyond two dimensions, where exact plaquette-convolution marginalization is replaced by non-abelian Bianchi constraints on 3-cells, remains a major challenge.
+\end{enumerate}
+
+\begin{thebibliography}{20}
+
+\bibitem{BakryEmery1985}
+D.~Bakry and M.~\'Emery,
+\emph{Diffusions hypercontractives},
+S\'eminaire de Probabilit\'es XIX, Lecture Notes in Math.\ 1123, Springer, 1985, pp.~177--206.
+
+\bibitem{BakryGentilLedoux2014}
+D.~Bakry, I.~Gentil, and M.~Ledoux,
+\emph{Analysis and Geometry of Markov Diffusion Operators},
+Grundlehren der mathematischen Wissenschaften 348, Springer, 2014.
+
+\bibitem{BartheRoberto2003}
+F.~Barthe and C.~Roberto,
+\emph{Sobolev inequalities for probability measures on the real line},
+Studia Math.\ \textbf{159} (2003), 481--497.
+
+\bibitem{BobkovGentilLedoux2001}
+S.~G.~Bobkov, I.~Gentil, and M.~Ledoux,
+\emph{Hypercontractivity of Hamilton--Jacobi equations},
+J.\ Math.\ Pures Appl.\ \textbf{80} (2001), 669--696.
+
+\bibitem{BobkovGotze1999}
+S.~G.~Bobkov and F.~G\"otze,
+\emph{Exponential integrability and transportation cost related to logarithmic Sobolev inequalities},
+J.\ Funct.\ Anal.\ \textbf{163} (1999), 1--28.
+
+\bibitem{Driver1989}
+B.~K.~Driver,
+\emph{$\mathrm{YM}_2$: Continuum expectations, lattice convergence, and lassos},
+Comm.\ Math.\ Phys.\ \textbf{123} (1989), 575--616.
+
+\bibitem{Eriksson2026a}
+L.~Eriksson,
+\emph{All-Coupling Log-Sobolev Inequalities for Two-Dimensional Lattice Yang--Mills Theory: Zero-Ricci Extension, Single-Exponential Heat-Kernel Bounds, and Center-Vacuum Metastability},
+AIRR.SCIENCE Record \texttt{ARR-2026-4MJFWXS04X9WP8TJ} (December 11, 2026),
+\url{https://airr.science/papers/ARR-2026-4MJFWXS04X9WP8TJ/}.
+
+\bibitem{Eriksson2026b}
+L.~Eriksson,
+\emph{Linear-Exponent All-Coupling Log-Sobolev Inequalities for Two-Dimensional Lattice Yang--Mills Theory via Multiscale Dyadic Renormalization},
+AIRR.SCIENCE Record \texttt{ARR-2026-4YCG5SA1MT9FF94A} (December 11, 2026),
+\url{https://airr.science/papers/ARR-2026-4YCG5SA1MT9FF94A/}.
+
+\bibitem{Eriksson2026c}
+L.~Eriksson,
+\emph{Sharp All-Coupling Log-Sobolev Laws, the All-Rank Wilson-vs.-Heat-Kernel LSI Chasm, and the Open-vs.-Periodic Topological Freezing Dichotomy in 2D Lattice Yang--Mills Theory},
+AIRR.SCIENCE Record \texttt{ARR-2026-6T90JZ8PJY9MCVF1} (December 9, 2026),
+\url{https://airr.science/papers/ARR-2026-6T90JZ8PJY9MCVF1/}.
+
+\bibitem{Eriksson2026d}
+L.~Eriksson,
+\emph{All-Rank Antiferromagnetic $\mathrm{SO}(2k+1)$ Constant-Scale Mixing, Doob $h$-Transformed Non-Colliding Walk Monotonicity, and Linear-Exponent Log-Sobolev Inequalities on Open Boxes and Periodic Tori},
+AIRR.SCIENCE Record \texttt{ARR-2026-4MFVARBEJT8NZBQY} (December 12, 2026),
+\url{https://airr.science/papers/ARR-2026-4MFVARBEJT8NZBQY/}.
+
+\bibitem{HolleyStroock1987}
+R.~Holley and D.~Stroock,
+\emph{Logarithmic Sobolev inequalities and stochastic Ising models},
+J.\ Stat.\ Phys.\ \textbf{46} (1987), 1159--1194.
+
+\bibitem{Levy2003}
+T.~L\'evy,
+\emph{Yang--Mills measure on compact surfaces},
+Mem.\ Amer.\ Math.\ Soc.\ \textbf{166} (2003), no.~790.
+
+\bibitem{LiYau1986}
+P.~Li and S.-T.~Yau,
+\emph{On the parabolic kernel of the Schr\"odinger operator},
+Acta Math.\ \textbf{156} (1986), 153--201.
+
+\bibitem{Muckenhoupt1972}
+B.~Muckenhoupt,
+\emph{Hardy's inequality with weights},
+Studia Math.\ \textbf{44} (1972), 31--38.
+
+\bibitem{OttoReznikoff2007}
+F.~Otto and M.~G.~Reznikoff,
+\emph{A new criterion for the logarithmic Sobolev inequality and two applications},
+J.\ Funct.\ Anal.\ \textbf{243} (2007), 121--157.
+
+\bibitem{OttoVillani2000}
+F.~Otto and C.~Villani,
+\emph{Generalization of an inequality by Talagrand and links with the logarithmic Sobolev inequality},
+J.\ Funct.\ Anal.\ \textbf{173} (2000), 361--400.
+
+\bibitem{PiazzaShen2026}
+L.~Piazza and H.~Shen,
+\emph{Log-Sobolev inequalities for two-dimensional lattice Yang--Mills},
+arXiv:2610.35286 (October 26, 2026).
+
+\bibitem{Rothaus1981}
+O.~S.~Rothaus,
+\emph{Logarithmic Sobolev inequalities and the spectrum of Schr\"odinger operators},
+J.\ Funct.\ Anal.\ \textbf{42} (1981), 110--120.
+
+\bibitem{Soni1965}
+R.~P.~Soni,
+\emph{On an inequality for modified Bessel functions},
+J.\ Math.\ and Phys.\ \textbf{44} (1965), 406--407.
+
+\bibitem{Zegarlinski1996}
+B.~Zegarlinski,
+\emph{The strong decay to equilibrium for the stochastic dynamics of unbounded spin systems on a lattice},
+Comm.\ Math.\ Phys.\ \textbf{175} (1996), 401--432.
+
+\end{thebibliography}
+
+\end{document}

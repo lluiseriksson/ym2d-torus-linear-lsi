@@ -1,0 +1,33 @@
+import YM2DTorusLinearLSI
+
+#print axioms YM2DTorusLinearLSI.pow2_frobenius_lo
+#print axioms YM2DTorusLinearLSI.pow2_frobenius_hi
+#print axioms YM2DTorusLinearLSI.pow2_torus_embedded
+#print axioms YM2DTorusLinearLSI.pow2_refinement_step_lo
+#print axioms YM2DTorusLinearLSI.pow2_refinement_step_hi
+#print axioms YM2DTorusLinearLSI.pow2_level0_max_area
+#print axioms YM2DTorusLinearLSI.torus_coarse_degree_bound
+#print axioms YM2DTorusLinearLSI.anchor_top_embedded
+#print axioms YM2DTorusLinearLSI.balanced_split_pair_lo
+#print axioms YM2DTorusLinearLSI.balanced_split_pair_hi
+#print axioms YM2DTorusLinearLSI.anchor_top_bounds
+#print axioms YM2DTorusLinearLSI.geom4_closed_form
+#print axioms YM2DTorusLinearLSI.anchor_telescoping_exact
+#print axioms YM2DTorusLinearLSI.anchor_telescoping_lt_16_thirds
+#print axioms YM2DTorusLinearLSI.large_torus_telescoping_lt_16_thirds
+#print axioms YM2DTorusLinearLSI.paley_zyg_binomial_cleared
+#print axioms YM2DTorusLinearLSI.paley_zyg_ratio_ge_p0
+#print axioms YM2DTorusLinearLSI.complete_square_minorization_nat
+#print axioms YM2DTorusLinearLSI.u1_torus_exponent_35
+#print axioms YM2DTorusLinearLSI.su2_torus_exponent_70
+#print axioms YM2DTorusLinearLSI.so3_torus_exponent_78
+#print axioms YM2DTorusLinearLSI.sharpening_ratios_over_c34
+#print axioms YM2DTorusLinearLSI.two_sided_bracket_ratios
+#print axioms YM2DTorusLinearLSI.torus_edge_plaquette_incidence
+#print axioms YM2DTorusLinearLSI.cutoff_gradient_factor_72
+#print axioms YM2DTorusLinearLSI.two_term_sq_bound
+#print axioms YM2DTorusLinearLSI.wilson_topological_barriers
+#print axioms YM2DTorusLinearLSI.torus_euler_zero
+#print axioms YM2DTorusLinearLSI.pinsker_young_torus_shadow
+#print axioms YM2DTorusLinearLSI.torus_L1_dominated
+#print axioms YM2DTorusLinearLSI.variance_floor_half_cleared
